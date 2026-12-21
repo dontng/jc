@@ -1,0 +1,19 @@
+# Local data and sensitive material
+.env
+.env.*
+!.env.example
+private/
+local/
+captures/
+logs/
+*.log
+*.pcap
+*.pcapng
+*.dll
+*.so
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
