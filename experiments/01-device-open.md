@@ -17,11 +17,12 @@
 
 「端口（COM 和 LPT）」里看到的 `USB Serial Port (COM3)` 使用 FTDI 虚拟串口驱动。CAN 盒有独立的 `USBCANFD-100U` 条目，COM3 的 `9600` 串口设置与本实验无关。
 
-## 01-B：SDK 打开（待真机）
+## 01-B：SDK 打开（Python 模拟路径已验，真机待验）
 
-- 已检查 [官方 CAN_lib.zip](https://www.zlg.cn/data/upload/software/Can/CAN_lib.zip) 中的两套 Windows DLL。使用 x64 进程时，对应 `zlgcan_x64` 里的 `zlgcan.dll` 和同套 `kerneldlls`。Python 和 C# 都可以作为实验实现，项目语言与正式界面框架尚未确定。
+- 已检查 [官方 CAN_lib.zip](https://www.zlg.cn/data/upload/software/Can/CAN_lib.zip) 中的两套 Windows DLL。使用 x64 进程时，对应 `zlgcan_x64` 里的 `zlgcan.dll` 和同套 `kerneldlls`。
 - 核对官方 `zlgcan.h` 和 V1.21 手册第 37–38、132 页。类型 `42` 对应 100U。只有一台 100U 的实验环境用索引 `0`。第三个参数是保留值，示例传 `0`。索引不是设备序列号，也不是 CAN 通道号。
 - 当前测试只查看既有输出。手册说明同一设备只能打开一次，真机实验安排在当前测试结束并释放设备后，或使用空闲的独立台架。
+- 最小实现：[python/exp01_device_open.py](../python/exp01_device_open.py)，单元测试：[tests/test_exp01_device_open.py](../tests/test_exp01_device_open.py)。
 
 | 实验步骤 | 观察的返回值 | 如何定位 |
 |---|---|---|
@@ -31,6 +32,23 @@
 | `ZCAN_CloseDevice` | 返回 `STATUS_OK` | 打开成功以后，即使读取失败也要调用关闭 |
 
 这一步到关闭设备为止，CAN 通道配置和报文收发留到后续实验。
+
+### 运行与验证命令
+
+无真机模拟演练（已通过 7 项 `unittest` 校验，非真机验证）：
+
+```bash
+python -m unittest discover -s tests -v
+python python/exp01_device_open.py --mode mock --scenario ok
+python python/exp01_device_open.py --mode mock --scenario open_fail
+python python/exp01_device_open.py --mode mock --scenario info_fail
+```
+
+Windows 空闲真机验证（待现场执行，需确保 `zlgcan.dll` 与 `kerneldlls/` 同目录且位数与 Python 一致）：
+
+```powershell
+python python/exp01_device_open.py --mode zlg --dll "<path-to>\zlgcan_x64\zlgcan.dll" --device-type 42 --device-index 0
+```
 
 ## 验收
 
