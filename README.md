@@ -1,10 +1,18 @@
 # joint control
 
-从 CAN 通讯到关节模组控制与上位机开发。
+关节模组控制与上位机开发。先跑通设备连接、CAN 报文收发和参数读取，再验证运动控制与状态反馈，最后接入上位机界面。
 
-**当前任务**：[实验 01 · 打开 CAN 盒](experiments/01-device-open.md)（Mock 已通过，真机待验）。
+![控制链路](assets/control-chain.svg)
+
+## 当前实验
+
+[实验 01 · 识别并打开 CAN 盒](experiments/01-device-open.md)
+
+Windows 已识别 USBCANFD-100U，Python Mock 测试已通过；下一步验证 SDK 在真机上的打开、读取与关闭。后续适配 200U 和 100U-mini。
+
+## 开发记录
 
 - [实验路线](ROADMAP.md)
 - [CAN 盒适配](docs/can-adapters.md)
-- [初始记录](notes/2026-12-21.md)
+- [初始讨论](notes/2026-12-21.md)
 - [开发约定](AGENTS.md)
