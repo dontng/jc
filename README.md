@@ -17,5 +17,5 @@
 
 ## 当前状态
 
-尚未进行真实硬件验证。首个实操对象：ZLG USBCANFD-100U（待核对铭牌）。200U 与 100U-mini 为计划适配对象。
+Windows 设备管理器已识别 ZLG USBCANFD-100U，下一步验证自编程序能否通过 SDK 打开、读取设备信息并关闭。见[实验 01](experiments/01-device-open.md)。200U 与 100U-mini 为计划适配对象。
 
