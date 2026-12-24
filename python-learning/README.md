@@ -1,23 +1,25 @@
-# Python 快速抵达地图（目标：逐行看懂 `src/jc/` 驱动层与 CLI）
+# Python 学习目录（直达 `src/jc/` 工程代码）
 
-不从厚书学起，也不停在单行 `print`。这里的 **6 个独立脚本**按 [src/jc/core/driver/](../src/jc/core/driver/) 与 [src/jc/cli.py](../src/jc/cli.py) 真实用到的语法反推，每阶只讲一组概念，全部跑通并动手改过一遍后，就能看懂并修改当前上位机核心代码。
+本目录服务于逐行读懂并掌握 [src/jc/](../src/jc/)、[pyproject.toml](../pyproject.toml) 与 [tests/](../tests/)，按风格拆分为两个子目录：
 
-> 10 秒热身：如果还没在本机运行过 Python，可以先执行 `python python-learning/hello.py`（对应 [hello.py](hello.py)）确认解释器可用。
+- **`lessons/`（主线推荐）**：教科书式凝练讲义（`.md`）+ 独立完整可执行实验代码（`.py`），共 4 讲覆盖当前上位机工程的全部语法与机制。
+- **`compact-v1/`（归档保留）**：早期的 6 个紧凑单文件速通脚本，供需要速查时对照。
 
-## 6 阶通关表
+---
 
-| 阶梯 | 教学脚本 | 核心概念 | 对应 `src/jc/` 模块 |
-|---|---|---|---|
-| 01 | [01_print_vars_fstring.py](01_print_vars_fstring.py) | `print`、常量与进制、`f-string`（`!r` / `02X`） | `core/driver/zlgcan.py`（常量）、`cli.py`（终端输出） |
-| 02 | [02_functions_if_bytes.py](02_functions_if_bytes.py) | `def` 函数与类型标注、`if`、位运算、`bytes` 解码与切片 | `core/driver/base.py`（版本格式化、解码与脱敏） |
-| 03 | [03_dataclass_and_types.py](03_dataclass_and_types.py) | `@dataclass(frozen=True)`、`None` 与 `X \| None` | `core/driver/base.py`（`DeviceSummary`、`OpenResult`） |
-| 04 | [04_class_protocol_state.py](04_class_protocol_state.py) | `class` / `self`、`tuple` / `list`、`Protocol` 接口解耦 | `core/driver/base.py`（`CanDeviceBackend`）、`mock.py` |
-| 05 | [05_try_finally_errors.py](05_try_finally_errors.py) | `raise`、`try/except`、`try/finally` 保证硬件句柄必释放 | `core/driver/base.py`（`open_inspect_close`）、`cli.py` |
-| 06 | [06_ctypes_and_cli.py](06_ctypes_and_cli.py) | `ctypes.Structure` 内存对齐、`byref`、`argparse`、`__main__` | `core/driver/zlgcan.py`、`cli.py`、`__main__.py` |
+## 主线讲义：`lessons/`（共 4 讲）
 
-## 怎么用（每阶 5–10 分钟）
+| 讲次 | 讲义 | 配套可执行代码 | 覆盖核心概念 | 对应工程文件 |
+|---|---|---|---|---|
+| 01 | [入口约定、类型契约与不可变数据载体](lessons/01_entry_types_dataclass.md) | [01_entry_types_dataclass.py](lessons/01_entry_types_dataclass.py) | `__main__`、`SystemExit`、`X \| None`、无 `new` 实例化、`@dataclass(frozen=True)` | `src/jc/__main__.py`、`cli.py`、`base.py` |
+| 02 | [实例状态、接口契约与资源释放](lessons/02_class_protocol_finally.md) | [02_class_protocol_finally.py](lessons/02_class_protocol_finally.py) | `class` / `__init__` / `self`、`tuple` / `list`、`Protocol`、`try / finally` | `src/jc/core/driver/base.py`、`mock.py` |
+| 03 | [位运算、字节串与 `ctypes` 内存布局](lessons/03_bytes_bits_ctypes.md) | [03_bytes_bits_ctypes.py](lessons/03_bytes_bits_ctypes.py) | `>>` / `&` / `02X`、`bytes` 与 `NUL` 截断、切片脱敏、`ctypes.Structure` 对齐与 `byref` | `src/jc/core/driver/base.py`、`zlgcan.py` |
+| 04 | [命令行解析、包边界与单元测试](lessons/04_cli_packaging_testing.md) | [04_cli_packaging_testing.py](lessons/04_cli_packaging_testing.py) | `argparse` 子命令、`Path`、`src/` 包布局、`unittest` 与 `subTest` | `pyproject.toml`、`cli.py`、`tests/test_driver_open.py` |
 
-1. 先直接运行脚本看输出（例如 `python python-learning/01_print_vars_fstring.py`）；
-2. 对照脚本里的注释读一遍，再按文件底部的「动手改一处」亲手改一次（含故意改坏看报错）；
-3. 打开对应的 `src/jc/` 模块文件，确认自己能看懂每一行在做什么；
-4. 在 [PROGRESS.md](../PROGRESS.md#能力看板python--srcjc-直达) 里把这一阶从 `[ ]` 改成 `[x]`。
+每完成一讲的阅读、运行与「动手验证」后，在 [PROGRESS.md](../PROGRESS.md#能力看板python--srcjc-直达) 将对应项勾为 `[x]`。
+
+---
+
+## 归档速通：`compact-v1/`
+
+保留早期 6 阶紧凑脚本（[01](compact-v1/01_print_vars_fstring.py) · [02](compact-v1/02_functions_if_bytes.py) · [03](compact-v1/03_dataclass_and_types.py) · [04](compact-v1/04_class_protocol_state.py) · [05](compact-v1/05_try_finally_errors.py) · [06](compact-v1/06_ctypes_and_cli.py)），适合已读完讲义后快速回顾单个语法点。
