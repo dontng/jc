@@ -16,6 +16,7 @@ Windows 已识别 USBCANFD-100U，Python Mock 测试已通过；下一步验证 
 
 ## 开发记录
 
+- [进展记录 · 前情提要、建议和按日回顾](PROGRESS.md)
 - [实验路线](ROADMAP.md)
 - [CAN 盒适配](docs/can-adapters.md)
 - [初始讨论](notes/2026-12-21.md)
