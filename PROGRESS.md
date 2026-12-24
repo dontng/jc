@@ -37,7 +37,7 @@
 - **Python 入门起步**：建立 `python-learning/` 目录与一行 `hello.py` 热身。[提交 `e56045a`](https://github.com/dontng/jc/commit/e56045a)
 - **Python 6 阶直达路线与能力看板**：反推出 6 个可运行教学脚本（`01` 到 `06`）并在本页建立能力看板。[提交 `b911ec6`](https://github.com/dontng/jc/commit/b911ec6)
 - **结构化工程升级与隔离边界**：用 `pyproject.toml` + `src/jc/core/driver/` + `src/jc/cli.py` 取代平铺的 `python/` 脚本，新增 [docs/architecture.md](docs/architecture.md)，并在 `.gitignore` 锁定 `private_adapters/` 私有业务隔离区。[提交 `28b63f4`](https://github.com/dontng/jc/commit/28b63f4)
-- **学习目录分层与全套讲义落盘**：归档 `compact-v1/`、移除 `hello.py`，在 `python-learning/lessons/` 交付 `01–04` 讲教材与可执行代码（[提交 `34e87b3`](https://github.com/dontng/jc/commit/34e87b3)），并将 4 篇前置通识独立归入 `00_` 系列（[00_vscode_workflow.md](python-learning/lessons/00_vscode_workflow.md)、[00_engineering_mindset.md](python-learning/lessons/00_engineering_mindset.md)、[00_syntax_sugar.md](python-learning/lessons/00_syntax_sugar.md)、[00_version_strategy.md](python-learning/lessons/00_version_strategy.md)）。
+- **学习目录分层与全套讲义落盘**：归档 `compact-v1/`、移除 `hello.py`，在 `python-learning/lessons/` 交付 `01–04` 讲教材与可执行代码（[提交 `34e87b3`](https://github.com/dontng/jc/commit/34e87b3)），并将 4 篇前置通识独立归入 `00_` 系列（[00_vscode_workflow.md](python-learning/lessons/00_vscode_workflow.md)、[00_engineering_mindset.md](python-learning/lessons/00_engineering_mindset.md)、[00_syntax_sugar.md](python-learning/lessons/00_syntax_sugar.md)、[00_version_strategy.md](python-learning/lessons/00_version_strategy.md)），同时充实 IDEA vs VS Code 架构哲学对比、非 Web 场景下的 RESTful 落地与 FastAPI 薄壳代码对照。
 
 ### 2026-12-23
 

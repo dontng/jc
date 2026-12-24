@@ -1,67 +1,84 @@
-# 第零讲（工程设计）：项目结构、RESTful 思维与核心开发习惯
+# 第零讲（工程设计）：项目结构、RESTful 落地与核心开发习惯
 
-本讲不新增语法，而是总结支撑 [src/jc/](../../src/jc/) 与 [docs/architecture.md](../../docs/architecture.md) 背后的工程设计原则，用于拉近“会写代码”与“能设计可维护软件”之间的距离。
+本讲结合 [src/jc/](../../src/jc/) 的真实结构，把三个常被空谈成口号的工程问题落到具体代码与场景里：**为什么按边界拆目录**、**没有 Web 需求时如何理解并复用 RESTful 规范**、以及**面对硬件与控制时必须守住的三个实战习惯**。
 
 ---
 
-## 1. 项目结构设计：变化频率与单向依赖
+## 1. 项目结构：用变更场景检验边界，而不是背“依赖倒置”
 
-成熟工程划分目录的核心依据不是“把同类型文件堆在一起”，而是两条硬约束：
+### 反例：平铺脚本为什么一定会失控
+早期如果把所有代码平铺在单个 `python/exp01_device_open.py` 里，前 50 行看起来最简单；但只要推进到实验 02–06，四个变化源会立刻撞在一起：
+- 换硬件型号（100U → 200U 双通道）：要改驱动调用；
+- 换交互壳（命令行 → PySide6 窗口 → 自动化测试脚本）：要改输入输出与线程；
+- 换具体关节模组协议（不同 CAN ID、缩放系数、错误码）：要改编解码；
+- 公开仓库与本地私有隔离：真实协议与 DLL 不能误提交到公开仓库。
 
-1. **按变化频率与归属权物理隔离**：
-   - 将“可交付运行的软件本体（`src/jc/`）”、“自动化验证（`tests/`）”、“文档与学习记录（`docs/`、`experiments/`、`python-learning/`）”以及“本地私有业务适配（`private_adapters/`）”明确切开。
-   - 这与 Java（Maven/Gradle 的 `src/main` 与 `src/test`）背后的工程思想完全一致。
+如果这四类代码混在一个文件里，任何一次改动都会波及另外三块，且永远无法在不接真机的电脑上跑自动化测试。
 
-2. **依赖方向单向（依赖倒置，DIP）**：
+### 正例：`jc` 当前的四层隔离与单向依赖
 
 ```text
-外层入口（cli / 未来的 ui / 未来的 REST API）
-                  │  依赖
-                  ▼
-        核心领域（src/jc/core）
-                  │  只依赖抽象契约（Protocol）
-                  ▼
-     具体驱动 / 业务实现（zlgcan / mock / 私有配置）
+外层入口（src/jc/cli.py / 未来的 ui/ / 未来的 REST 壳）
+                    │  只调用内核公开 API
+                    ▼
+          核心内核（src/jc/core/，无 UI、无私有报文）
+                    │  只依赖抽象契约（Protocol）
+                    ▼
+     具体实现（zlgcan.py / mock.py / 本地 private_adapters/）
 ```
 
-越靠近核心的代码，越不能反过来依赖外层界面或某一家厂商的私有协议。`core/` 不应感知自己运行在命令行、桌面窗口还是网络服务中。
+- **检验标准**：现在删除 `src/jc/cli.py`，`src/jc/core/driver/` 依然能被 `tests/test_driver_open.py` 完整驱动并通过全部 8 项测试；未来替换 `MockZlgBackend` 为 `ZlgDllBackend`（或 200U 驱动），`open_inspect_close()` 一行不用改。
+- **物理隔离**：`private_adapters/` 被 `.gitignore` 永久忽略，私有协议表、hooks 与厂商 DLL 留在本地挂载，不污染通用内核。
 
 ---
 
-## 2. RESTful 的本质与上位机设计的共性
+## 2. 没有 Web 需求时，如何真正理解并落地 RESTful？
 
-REST（Representational State Transfer，表述性状态转移）的核心价值不在于背诵 HTTP 动词，而在于三条建模原则：
+在 Java Spring MVC 里接触 RESTful，很容易误以为“RESTful = 写网页”。实际上，**RESTful 是跨进程/跨语言的接口建模规范，与 HTML 网页无关**。对于 Python 上位机，应分三层落地：
 
-1. **以资源（名词）而非过程（动词）建模**：
-   - 过程式接口（如 `/openDeviceAndReadInfo`）随需求增长会迅速碎片化；
-   - 资源式接口先建立稳定对象树（如 `GET /devices/0`、`PUT /devices/0/channels/0/state`），URL 表达“操作对象”，动词表达“操作语义”。
+### 2.1 先立红线：纯单机软件不要硬套 HTTP
+如果当前程序只是单机 CLI 或本地桌面软件，不需要被其他进程或工控机远程调用，**绝不要为了“时髦”强行起一个 HTTP 服务器**——那只会平白引入端口占用、序列化开销和进程管理复杂度。
 
-2. **无状态（Stateless）与幂等性（Idempotency）**：
-   - **无状态**：单次请求自包含完整上下文，不依赖隐式会话猜测，便于排查、重试与扩展。
-   - **幂等性**：同一请求执行 1 次与执行 N 次对系统最终状态一致（`GET`/`PUT`/`DELETE` 应幂等，`POST` 通常非幂等）。
-   - **在运动控制中的映射**：“设定目标转速为 100 rpm”是幂等的（通信重发一次结果不变）；“在当前位置基础上再转 +10°”是非幂等的（重发一次会产生危险叠加）。
+### 2.2 无 Web 时，把 RESTful 的三条规范迁移到本地代码
 
-3. **清晰的状态码责任边界**：
-   - `2xx`（成功）、`4xx`（调用方参数/状态错误）、`5xx`（服务端/底层自身故障）。
-   - 这与 `jc` 中 `OpenResult.stage`（`load` / `open` / `get_info` / `close`）和退出码 `0 / 1` 的设计同源：出错时必须能立刻区分是调用参数错误，还是底层硬件/驱动故障。
+| RESTful 规范（HTTP 世界） | 本地 Python 上位机等价落点（无需 HTTP） |
+|---|---|
+| **资源建模**（`GET /devices/0`） | 按对象组织子命令与模块（`jc open` → 将来 `jc device info`、`jc channel listen`），而非平铺 `step1.py`、`run2.py`。 |
+| **幂等性区分**（`PUT` 幂等 vs `POST` 非幂等） | 控制指令严格区分**绝对设定**与**相对增量**：`set_target_rpm(100)` 幂等（总线重发一次仍是 100 rpm）；`move_delta(+10°)` 非幂等（通信重发一次会多转 10°，极危险）。 |
+| **统一状态码与响应体**（`2xx`/`4xx`/`5xx` + JSON） | 函数统一返回不可变结果对象 [`OpenResult`](../../src/jc/core/driver/base.py)（含 `ok`、`stage`、`message`、`summary`），一眼区分调用参数错（`load`）还是硬件/总线错（`open` / `get_info`）。 |
 
-> 正因为 `src/jc/core/` 保持无界面内核，未来如需支持 Web 监控面板或自动化测试台远程调用，只需在 `cli.py` 同级增加一层薄 REST API 壳，即可零改动复用整套内核。
+### 2.3 真需要跨进程/远程控制时，如何零改动挂上 REST 壳？
+当产线自动化脚本（另一台电脑、C# 或 LabVIEW）需要远程调用你的上位机，或采用“本地后端守硬件 + 独立前端”架构时，因为 `src/jc/core/` 是无界面内核，在 Python 中只需用 **FastAPI** 写约 **20 行薄壳**即可直接复用全部驱动逻辑（对比 Spring MVC 的 `@RestController` + `@GetMapping`）：
+
+```python
+from fastapi import FastAPI, HTTPException
+from jc.core.driver import MockZlgBackend, open_inspect_close
+
+app = FastAPI(title="jc host API")
+
+@app.get("/devices/{device_index}")
+def inspect_device(device_index: int):
+    # 直接复用无界面内核，不重写任何驱动与清理逻辑
+    backend = MockZlgBackend(scenario="ok")
+    result = open_inspect_close(backend, device_index=device_index)
+
+    if not result.ok:
+        # 责任划分：索引/参数问题归 404，底层硬件读取故障归 503
+        status_code = 404 if result.stage == "open" else 503
+        raise HTTPException(status_code=status_code, detail=result.message)
+
+    return result  # 自动将 dataclass 序列化为 JSON 返回 (HTTP 200)
+```
+
+**结论**：Web 框架永远只是最外层的一张薄皮。现阶段 `jc` 不安装 FastAPI、不写 HTTP；守住 `src/jc/core/` 的纯洁性，未来接 UI、接 CLI、接 REST 都是 20 行适配的事。
 
 ---
 
-## 3. 拉开工程差距的三个习惯
+## 3. 面对硬件与控制系统的三个实战习惯
 
-1. **先设计失败与退出，再写成功路径**
-   默认一切外部调用（硬件句柄、总线通信、文件 IO、网络请求）都会在最差时机失败。先确认无效返回值、异常捕获、超时策略与 `finally` 资源释放，再补全主流程。
-2. **把可观察性当成一等公民**
-   输出必须能直接辅助定位问题（例如首行固定打印 `[env] platform=... python_bits=... struct_size=...`，失败日志明确标出阶段 `[FAIL][open]`）。无法定位故障的程序不具备交付价值。
+1. **先写“失败与清理”，再写“成功”**
+   在 [open_inspect_close](../../src/jc/core/driver/base.py) 中，成功路径只有 3 行；真正决定程序能不能交付的是其余分支：无效句柄直接返回不误关、读取失败或抛异常时 `finally` 必定调用 `close_device` 防止句柄泄漏、关闭失败单独暴露。面对真实硬件，默认任何一步都可能在中途失败。
+2. **首行输出即诊断证据（可观察性）**
+   `jc open` 启动首行固定打印 `[env] platform=... python_bits=... struct_size=...`。当 Windows 现场出现 32/64 位不匹配或 `ZCAN_DEVICE_INFO` 对齐错位时，看第一行就能定位，不需要猜。
 3. **架构先行，实现延迟抽象**
-   先在架构文档中锁定边界，但绝不为尚未验证的需求提前创建空目录与空抽象层；等第二个同类设备或协议真正出现时，再提炼共性抽象。
-
----
-
-## 后续可深挖方向（待基础扎实后按需展开）
-
-- 多线程 / 异步收发队列与 UI 线程边界（实验 02、06）
-- 表驱动协议编解码引擎与私有配置挂载（实验 03）
-- 架构决策记录（ADR）与 Python → C++ 核心对照演进
+   在 [docs/architecture.md](../../docs/architecture.md) 中锁定未来模块位置与依赖方向，但在代码里**绝不提前建空目录和空抽象层**（如尚未做到实验 03 就不建空 `codec/`）。等第二个真实设备或第二条协议出现时，再把共性抽出来——让抽象从真实痛点里长出来。

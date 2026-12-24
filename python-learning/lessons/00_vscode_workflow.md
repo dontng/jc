@@ -1,8 +1,25 @@
 # 第零讲：VS Code + Python 快捷输入、核心快捷键与调试配置
 
-本讲用于补齐编写与阅读 [src/jc/](../../src/jc/) 时的编辑器手感：通过自定义代码片段（Snippets）实现类似 Java IDEA 中 `psvm` / `soutv` 的快捷输入，并配置一键 `F5` 断点调试。
+本讲用于补齐编写与阅读 [src/jc/](../../src/jc/) 时的编辑器手感：既讲清 **为什么 VS Code 与 IntelliJ IDEA 的快捷输入哲学不同**，也给出可直接复制的自定义代码片段（Snippets）与一键 `F5` 断点调试配置。
 
 前置要求：在 VS Code 中安装官方 **Python** 与 **Pylance** 扩展。
+
+---
+
+## 0. 为什么 IDEA 有连贯的 `new` / `.var` 快捷方式，而 VS Code 默认没有？
+
+在 IntelliJ IDEA 中写 Java，敲 `new User().var` + `Tab` 即可展开 `User user = new User();`，敲 `.nn` / `.for` 可直接生成判空与循环（即 **Postfix Completion 后缀补全** 与 **Smart Type Completion**）。VS Code 默认不内置这类连贯快捷方式，原因有二：
+
+1. **工具架构哲学不同（深度语义 IDE vs 轻内核协议编辑器）**：
+   - **IntelliJ IDEA（JetBrains 体系）** 启动即构建整套项目语义树（PSI），在内存中精确掌握每个表达式的类型与继承关系，因此敢把语言专属的连贯补全做进内核，顺着从左到右的思维一次敲完。
+   - **VS Code** 采用“极简通用内核 + LSP（语言服务器协议）外包”架构：本体不绑定单一语言，把语义分析交给 Pylance、clangd 等独立插件。为保持轻快与跨语言一致，它只提供最小公约数（补全、跳转、Snippets），把重度快捷方式留给插件或用户自定义。
+2. **语言样板密度不同（Java 逼出了 IDEA，Python 摩擦更小）**：
+   - Java 左侧类型、右侧 `new`、修饰符与分号仪式感极强，没有 `.var` / `psvm` 写起来很痛；
+   - Python 实例化本身就是 `dev = MockZlgBackend()`（无 `new`、无左侧强制类型、无分号），社区对后缀补全的刚需天然低于 Java。
+
+**实际选择建议**：
+- 若偏爱 IDEA 的开箱即用连贯手感，**PyCharm Community（免费）** 与将来写 C++ 时的 **CLion** 与 IDEA 同源，快捷键与 `.var` / `.if` / `.return` 后缀补全完全一致；
+- 若主力用 **VS Code**（轻快、多语言统一、方便同时维护 Markdown / Python / C++），用下方 `python.json` 片段 + `Ctrl + .`（自动导入）即可覆盖绝大多数高频动作，必要时也可在扩展商店加装 Postfix 插件。
 
 ---
 
