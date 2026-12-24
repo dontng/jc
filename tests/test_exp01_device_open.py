@@ -14,9 +14,26 @@ import exp01_device_open as exp01  # noqa: E402
 
 
 class TestExp01DeviceOpen(unittest.TestCase):
-    def test_struct_layout_and_helpers(self) -> None:
-        # 默认对齐下为 80 字节（见 ZcanDeviceInfo 文档注释）
-        self.assertIn(ctypes.sizeof(exp01.ZcanDeviceInfo), (79, 80))
+    def test_struct_layout_matches_x64_sdk_header(self) -> None:
+        info = exp01.ZcanDeviceInfo
+        self.assertEqual(ctypes.sizeof(info), 80)
+        self.assertEqual(ctypes.alignment(info), 2)
+        expected_offsets = {
+            "hw_Version": 0,
+            "fw_Version": 2,
+            "dr_Version": 4,
+            "in_Version": 6,
+            "irq_Num": 8,
+            "can_Num": 10,
+            "str_Serial_Num": 11,
+            "str_hw_Type": 31,
+            "reserved": 72,
+        }
+        for field, offset in expected_offsets.items():
+            with self.subTest(field=field):
+                self.assertEqual(getattr(info, field).offset, offset)
+
+    def test_version_and_serial_helpers(self) -> None:
         self.assertEqual(exp01.format_bcd_version(0x0100), "V1.00")
         self.assertEqual(exp01.format_bcd_version(0x0121), "V1.21")
         self.assertEqual(exp01.mask_serial("MOCKSN00012345"), "MO***45")

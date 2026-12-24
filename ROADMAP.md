@@ -18,9 +18,9 @@
 实验 01：设备管理器已识别 USBCANFD-100U，官方 SDK 的设备类型与接口已核对。下一步用空闲设备验证打开、读取设备信息和关闭。记录实际输出，不猜测指令。设备无主动报文时，只读接收可能为空，不能据此认定硬件故障；待确认合法读取方法再查询。
 
 ### 协同状态
-- **当前切片**：实验 01-B（[python/exp01_device_open.py](python/exp01_device_open.py) 及 [tests/test_exp01_device_open.py](tests/test_exp01_device_open.py) 已完成并通过 7 项 Mock/失败路径测试；Windows 真机 `zlg` 路径待验）。
+- **当前切片**：实验 01-B。[Python 实现](python/exp01_device_open.py) 通过 8 项离线测试，含结构体布局和 Mock 失败路径。已对照官方 x64 SDK 头文件及 DLL 导出，Windows 真机 `zlg` 路径待验。
 - **已拍板**：路线 A——主线第一版先用 **Python** 快速跑通最小切片与测试（严格核对 `ctypes` 结构体对齐），随后尽早在独立分支（`exp/cpp`）用 **C++** 对照实现并逐步切换。
-- **待确认 / 阻塞**：`USBCANFD-100U` 空闲真机窗口；本机 Python（x64）调用 `zlgcan_x64` 的实际返回值及 `ZCAN_DEVICE_INFO` 结构体对齐核对。
+- **待确认 / 阻塞**：`USBCANFD-100U` 空闲真机窗口，以及 Windows x64 Python 调用 `zlgcan_x64` 的实际结果。
 - **下一步**：1）在空闲 Windows 环境用 `--mode zlg` 完成实验 01-B 真机验收并补全脱敏记录；2）开 `exp/cpp` 分支编写等价的 C++ 01-B 对照实现。
 
 ## 后续

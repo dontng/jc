@@ -33,11 +33,9 @@ INVALID_DEVICE_HANDLE = 0
 
 
 class ZcanDeviceInfo(ctypes.Structure):
-    """对应手册 V1.21 程序清单 3.1 的 ZCAN_DEVICE_INFO。
+    """对应官方 x64 zlgcan.h 的 ZCAN_DEVICE_INFO，使用 2 字节自然对齐。
 
-    注意：ctypes.Structure 默认遵循平台 C 结构体对齐规则。
-    若本机 zlgcan.h 对该结构体启用了 `#pragma pack(1)`，请在真机核对
-    `ctypes.sizeof(ZcanDeviceInfo)`（默认对齐为 80 字节，1 字节对齐为 79 字节）。
+    str_hw_Type 后有 1 字节填充，reserved 从偏移 72 开始，总大小为 80。
     """
 
     _fields_ = [

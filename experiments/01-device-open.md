@@ -24,6 +24,10 @@
 - 当前测试只查看既有输出。手册说明同一设备只能打开一次，真机实验安排在当前测试结束并释放设备后，或使用空闲的独立台架。
 - 最小实现：[python/exp01_device_open.py](../python/exp01_device_open.py)，单元测试：[tests/test_exp01_device_open.py](../tests/test_exp01_device_open.py)。
 
+### x64 SDK 离线核对
+
+在 Linux x64 上用 C++ 编译官方包的 `zlgcan_x64/zlgcan.h`，读取 `ZCAN_DEVICE_INFO` 的大小、对齐和字段偏移，并与 Python `ctypes` 对照。两侧均为 80 字节，对齐为 2，字段偏移按声明顺序为 `0, 2, 4, 6, 8, 10, 11, 31, 72`。`str_hw_Type` 占用偏移 31–70，偏移 71 用于填充，`reserved` 从 72 开始。已静态确认官方 x64 DLL 导出下表的三个函数，Windows DLL 加载及设备调用待真机验证。
+
 | 实验步骤 | 观察的返回值 | 如何定位 |
 |---|---|---|
 | 加载 SDK | DLL 和依赖成功加载 | 若失败，先确认进程架构、DLL 位数和依赖路径 |
@@ -35,7 +39,7 @@
 
 ### 运行与验证命令
 
-无真机模拟演练（已通过 7 项 `unittest` 校验，非真机验证）：
+无真机演练（已通过 8 项 `unittest` 校验）：
 
 ```bash
 python -m unittest discover -s tests -v
@@ -45,6 +49,8 @@ python python/exp01_device_open.py --mode mock --scenario info_fail
 ```
 
 Windows 空闲真机验证（待现场执行，需确保 `zlgcan.dll` 与 `kerneldlls/` 同目录且位数与 Python 一致）：
+
+先运行上述单元测试，再运行下面的命令并核对终端首行包含 `platform=win32 python_bits=64 struct_size=80`。
 
 ```powershell
 python python/exp01_device_open.py --mode zlg --dll "<path-to>\zlgcan_x64\zlgcan.dll" --device-type 42 --device-index 0
@@ -59,7 +65,7 @@ python python/exp01_device_open.py --mode zlg --dll "<path-to>\zlgcan_x64\zlgcan
 
 ## 当前缺失
 
-待记录真机调用所用的进程架构、SDK 版本，以及打开、读取、关闭的实际返回值。
+待记录真机调用所用的 SDK 版本、`[env]` 行，以及插入、拔出、重新插入三次运行的最终状态和退出码（PowerShell 中紧接命令查看 `$LASTEXITCODE`）。公开记录保留设备型号和通道数，省略序列号。
 
 ## 参考
 - [ZLG USB 接口 CAN 卡资料下载](https://www.zlg.cn/can/down/down/id/22.html)
