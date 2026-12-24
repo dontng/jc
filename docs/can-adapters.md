@@ -1,6 +1,6 @@
 # CAN 盒及接口适配
 
-![适配关系](../assets/can-adapters.svg)
+<img src="../assets/can-adapters.svg" alt="适配关系" width="520" />
 
 | 型号 | CAN/CAN FD 通道 | 类型号（手册 V1.21） | 实物状态 |
 |---|---:|---:|---|

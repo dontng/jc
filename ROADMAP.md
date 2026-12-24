@@ -2,7 +2,7 @@
 
 目标：验证关节模组的控制与状态反馈。
 
-![实验路线](assets/experiment-roadmap.svg)
+<img src="assets/experiment-roadmap.svg" alt="实验路线" width="520" />
 
 | 实验 | 任务 | 验收 | 状态 |
 |---|---|---|---|
