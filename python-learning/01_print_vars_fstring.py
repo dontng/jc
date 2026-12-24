@@ -1,8 +1,8 @@
 """第 01 阶：从 Hello, world! 到变量、进制与 f-string 格式化输出。
 
-学完本文件，你可以直接看懂 python/exp01_device_open.py 的：
-- 第 26–32 行：设备类型与状态常量（ZCAN_USBCANFD_100U = 42 等）
-- 第 322、338–346 行：f-string 打印环境与设备摘要
+学完本文件，你可以直接看懂 src/jc/ 中的：
+- src/jc/core/driver/zlgcan.py：设备类型与状态常量（ZCAN_USBCANFD_100U = 42 等）
+- src/jc/cli.py：f-string 打印环境与设备摘要
 
 运行方式：
     python python-learning/01_print_vars_fstring.py

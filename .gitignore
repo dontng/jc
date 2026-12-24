@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 private/
+private_adapters/
 local/
 captures/
 logs/
@@ -15,5 +16,8 @@ logs/
 venv/
 __pycache__/
 *.pyc
+build/
+dist/
+*.egg-info/
 .idea/
 .vscode/

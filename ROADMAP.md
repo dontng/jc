@@ -15,7 +15,7 @@
 
 ## 当前任务
 
-- **做到哪里**：01-A 的 Windows 设备识别已有记录。01-B 的 [Python 实现](python/exp01_device_open.py) 通过 8 项离线测试，官方 x64 SDK 的结构体布局及 DLL 导出已核对。[实验形成过程和证据](experiments/01-device-open.md#形成过程)。
+- **做到哪里**：01-A 的 Windows 设备识别已有记录。01-B 已整理为标准包结构 [src/jc/core/driver/](src/jc/core/driver/) 与 [src/jc/cli.py](src/jc/cli.py)，通过 8 项离线测试，官方 x64 SDK 的结构体布局及 DLL 导出已核对。[实验形成过程和证据](experiments/01-device-open.md#形成过程)。
 - **本步验收**：在有空闲 USBCANFD-100U 的 Windows x64 台架运行 `--mode zlg`，观察打开、读取型号和通道数、关闭的结果，再验证拔出时报错、重新插入后可打开。将实测结果写入[实验 01](experiments/01-device-open.md#验收)。
 - **当前阻塞**：待取得 Windows 真机运行结果。
 - **已采用的做法**：01-B 用 Python 做第一版验证。此前记录了在独立分支 `exp/cpp` 做 C++ 对照的方向，何时开展及是否逐步切换，由维护者结合实测和使用需要决定。

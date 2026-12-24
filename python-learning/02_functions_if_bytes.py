@@ -1,9 +1,9 @@
 """第 02 阶：函数 def、条件判断 if、位运算、bytes 字节串与切片。
 
-学完本文件，你可以直接看懂 python/exp01_device_open.py 的：
-- 第 89–94 行：format_bcd_version（位运算把 0x0121 拆成 V1.21）
-- 第 96–98 行：decode_c_string（把 C 字符数组 bytes 转成 Python 字符串）
-- 第 101–108 行：mask_serial（字符串切片给序列号脱敏）
+学完本文件，你可以直接看懂 src/jc/core/driver/base.py 的：
+- format_bcd_version（位运算把 0x0121 拆成 V1.21）
+- decode_c_string（把 C 字符数组 bytes 转成 Python 字符串）
+- mask_serial（字符串切片给序列号脱敏）
 
 运行方式：
     python python-learning/02_functions_if_bytes.py

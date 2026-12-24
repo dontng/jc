@@ -1,9 +1,9 @@
 """第 03 阶：@dataclass 数据载体、frozen=True 与 None（可选值）。
 
-学完本文件，你可以直接看懂 python/exp01_device_open.py 的：
-- 第 13、17 行：from __future__ import annotations 与 dataclass 导入
-- 第 54–77 行：DeviceSummary 与 OpenExperimentResult
-- 第 111–121 行：summarize_device_info 返回结构化摘要
+学完本文件，你可以直接看懂 src/jc/core/driver/base.py 的：
+- from __future__ import annotations 与 dataclass 导入
+- DeviceSummary 与 OpenResult
+- summarize_device_info 返回结构化摘要
 
 运行方式：
     python python-learning/03_dataclass_and_types.py

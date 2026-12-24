@@ -33,7 +33,7 @@
 - 已检查 [官方 CAN_lib.zip](https://www.zlg.cn/data/upload/software/Can/CAN_lib.zip) 中的两套 Windows DLL。使用 x64 进程时，对应 `zlgcan_x64` 里的 `zlgcan.dll` 和同套 `kerneldlls`。
 - 核对官方 `zlgcan.h` 和 V1.21 手册第 37–38、132 页。类型 `42` 对应 100U。只有一台 100U 的实验环境用索引 `0`。第三个参数是保留值，示例传 `0`。索引不是设备序列号，也不是 CAN 通道号。
 - 当前测试只查看既有输出。手册说明同一设备只能打开一次，真机实验安排在当前测试结束并释放设备后，或使用空闲的独立台架。
-- 最小实现：[python/exp01_device_open.py](../python/exp01_device_open.py)，单元测试：[tests/test_exp01_device_open.py](../tests/test_exp01_device_open.py)。
+- 最小实现：[src/jc/core/driver/](../src/jc/core/driver/)（`zlgcan.py`、`base.py`、`mock.py`）与 [src/jc/cli.py](../src/jc/cli.py)，单元测试：[tests/test_driver_open.py](../tests/test_driver_open.py)。
 
 ### x64 SDK 离线核对
 
@@ -50,7 +50,7 @@
 
 ### 沿程序走一遍
 
-打开 [Python 源码](../python/exp01_device_open.py)。从入口 `main()` 读起，它解析命令行、选择后端并打印最终结果。两个后端共用 `run_device_open()`，由它打开设备、检查句柄、读取并整理信息，然后在 `finally` 里尝试关闭。使用 `--mode zlg` 时，`ZlgDllBackend` 负责加载 DLL 和声明三个函数的参数与返回类型。
+从入口 [src/jc/cli.py](../src/jc/cli.py) 的 `main()` 读起，它解析 `jc open` 子命令、选择后端并打印最终结果。两个后端共用 [src/jc/core/driver/base.py](../src/jc/core/driver/base.py) 里的 `open_inspect_close()`，由它打开设备、检查句柄、读取并整理信息，然后在 `finally` 里尝试关闭。使用 `--mode zlg` 时，[src/jc/core/driver/zlgcan.py](../src/jc/core/driver/zlgcan.py) 中的 `ZlgDllBackend` 负责加载 DLL 和声明三个函数的参数与返回类型。
 
 - 用 `--mode mock --scenario ok` 看型号、通道数及最终的 `[OK][done]`。
 - 把场景改成 `--scenario info_fail`，观察 `[FAIL][get_info]` 和关闭状态 `STATUS_OK`。这能看到读取失败时也会尝试关闭。
@@ -58,21 +58,22 @@
 
 ### 运行与验证命令
 
-无真机演练（已通过 8 项 `unittest` 校验）：
+无真机演练（已通过 8 项 `unittest` 校验；可先 `pip install -e .` 后直接用 `jc open`，或如下临时指定 `PYTHONPATH=src`）：
 
 ```bash
 python -m unittest discover -s tests -v
-python python/exp01_device_open.py --mode mock --scenario ok
-python python/exp01_device_open.py --mode mock --scenario open_fail
-python python/exp01_device_open.py --mode mock --scenario info_fail
+PYTHONPATH=src python -m jc open --mode mock --scenario ok
+PYTHONPATH=src python -m jc open --mode mock --scenario open_fail
+PYTHONPATH=src python -m jc open --mode mock --scenario info_fail
 ```
 
-Windows 空闲真机验证（待现场执行，需确保 `zlgcan.dll` 与 `kerneldlls/` 同目录且位数与 Python 一致）：
+Windows PowerShell 空闲真机验证（待现场执行，需确保 `zlgcan.dll` 与 `kerneldlls/` 同目录且位数与 Python 一致）：
 
 先运行上述单元测试，再运行下面的命令并核对终端首行包含 `platform=win32 python_bits=64 struct_size=80`。
 
 ```powershell
-python python/exp01_device_open.py --mode zlg --dll "<path-to>\zlgcan_x64\zlgcan.dll" --device-type 42 --device-index 0
+$env:PYTHONPATH="src"
+python -m jc open --mode zlg --dll "<path-to>\zlgcan_x64\zlgcan.dll" --device-type 42 --device-index 0
 ```
 
 ## 验收

@@ -1,8 +1,8 @@
 """第 04 阶：类 class、self 状态、tuple/list 容器，以及 Protocol 接口约定。
 
-学完本文件，你可以直接看懂 python/exp01_device_open.py 的：
-- 第 79–87 行：CanDeviceBackend(Protocol) —— 只约定接口，不绑死硬件
-- 第 124–180 行：MockZlgBackend —— 用内存状态模拟句柄打开与关闭
+学完本文件，你可以直接看懂 src/jc/core/driver/ 中的：
+- base.py 中的 CanDeviceBackend(Protocol) —— 只约定接口，不绑死硬件
+- mock.py 中的 MockZlgBackend —— 用内存状态模拟句柄打开与关闭
 
 运行方式：
     python python-learning/04_class_protocol_state.py

@@ -1,9 +1,9 @@
 """第 06 阶：ctypes C 结构体内存对齐 + argparse 命令行 + 程序入口 main()。
 
-学完本文件，你可以直接看懂 python/exp01_device_open.py 的剩余全部内容：
-- 第 35–51 行：ZcanDeviceInfo(ctypes.Structure) 与 80 字节自然对齐
-- 第 182–219 行：ZlgDllBackend 里的 argtypes / restype / byref
-- 第 284–351 行：build_arg_parser()、main() 与 if __name__ == "__main__":
+学完本文件，你可以直接看懂 src/jc/ 的剩余全部内容：
+- src/jc/core/driver/zlgcan.py：ZcanDeviceInfo(ctypes.Structure) 与 ZlgDllBackend（argtypes / restype / byref）
+- src/jc/cli.py：build_arg_parser() 与 main()
+- src/jc/__main__.py：if __name__ == "__main__": 入口
 
 运行方式：
     python python-learning/06_ctypes_and_cli.py

@@ -1,9 +1,9 @@
 """第 05 阶：异常处理 try/except 与硬件资源清理 try/finally。
 
-学完本文件，你可以直接看懂 python/exp01_device_open.py 的：
-- 第 138–141、186–190 行：不满足前置条件时主动 raise 报错
-- 第 243–249 行：为什么 ZCAN_CloseDevice 必须放在 finally 里
-- 第 324–333 行：main() 用 try/except 把加载失败变成清晰的错误提示和退出码 1
+学完本文件，你可以直接看懂 src/jc/ 中的：
+- mock.py / zlgcan.py：不满足前置条件时主动 raise 报错
+- base.py 中的 open_inspect_close()：为什么 ZCAN_CloseDevice 必须放在 finally 里
+- cli.py 中的 _run_open_command()：用 try/except 把加载失败变成清晰的错误提示和退出码 1
 
 运行方式：
     python python-learning/05_try_finally_errors.py
