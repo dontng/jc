@@ -2,6 +2,17 @@
 
 状态：Windows 设备识别已完成，SDK 打开、读取和关闭待真机验证。实验对象：ZLG USBCANFD-100U。
 
+## 形成过程
+
+| 步骤 | 当时解决的问题和操作 | 结果及证据 |
+|---|---|---|
+| 初始讨论 | 从现有 100U 开始，把整条关节控制链路拆成可验证的实验。 | [初始笔记](../notes/2026-12-21.md)留下设备、通信和界面的方向。 |
+| 制定实验 01 | 把操作系统识别和程序通过 SDK 打开设备拆为两项，先建立验收标准。 | [最早的实验方案](https://github.com/dontng/jc/commit/ad4946f)。其中 PowerShell 查询和插拔比较是备选操作，现场记录见下一项。 |
+| 01-A 现场识别 | 在 Win11 设备管理器查看设备列表及属性。 | 记录显示有独立的 `USBCANFD-100U` 条目，并厘清了 COM3 的用途。[现场记录提交](https://github.com/dontng/jc/commit/79f2f61)。 |
+| 01-B 接口核对 | 查官方 SDK 目录、头文件和 V1.21 手册，确定类型号、函数及设备占用条件。 | 100U 类型号为 42，单台设备用索引 0，打开后需要关闭。[接口核对记录](https://github.com/dontng/jc/commit/79f2f61)和[补充笔记](https://github.com/dontng/jc/commit/ac95812)。 |
+| Python 最小实现 | 用同一条开、读、关流程接入 Mock 和 DLL 后端，先演练成功和失败。 | 首版记录了 7 项离线测试通过。DLL 调用路径已写入，真机运行待验证。[实现提交](https://github.com/dontng/jc/commit/771ab16)。 |
+| x64 SDK 离线核对 | 用官方头文件核对结构体布局，检查 DLL 导出，把布局测试从允许 79 或 80 字节收紧到逐字段核对。 | 8 项离线测试通过。静态检查覆盖结构体和导出符号，Windows 加载及 100U 调用仍待验收。[核对提交](https://github.com/dontng/jc/commit/ae402e9)。 |
+
 ## 到底验证什么
 
 1. Windows 设备识别：观察设备管理器中的名称，确认系统识别出了 CAN 盒。
@@ -36,6 +47,14 @@
 | `ZCAN_CloseDevice` | 返回 `STATUS_OK` | 打开成功以后，即使读取失败也要调用关闭 |
 
 这一步到关闭设备为止，CAN 通道配置和报文收发留到后续实验。
+
+### 沿程序走一遍
+
+打开 [Python 源码](../python/exp01_device_open.py)。从入口 `main()` 读起，它解析命令行、选择后端并打印最终结果。两个后端共用 `run_device_open()`，由它打开设备、检查句柄、读取并整理信息，然后在 `finally` 里尝试关闭。使用 `--mode zlg` 时，`ZlgDllBackend` 负责加载 DLL 和声明三个函数的参数与返回类型。
+
+- 用 `--mode mock --scenario ok` 看型号、通道数及最终的 `[OK][done]`。
+- 把场景改成 `--scenario info_fail`，观察 `[FAIL][get_info]` 和关闭状态 `STATUS_OK`。这能看到读取失败时也会尝试关闭。
+- 恢复 `--scenario ok`，加上 `--device-index 1`。Mock 只模拟索引 0 的一台设备，所以会停在 `[FAIL][open]`。回到代码确认，此时尚未获得句柄，流程直接返回。
 
 ### 运行与验证命令
 
