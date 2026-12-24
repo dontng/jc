@@ -8,19 +8,20 @@
 
 每讲读完讲义、跑通配套代码并完成「动手验证」后，将 `[ ]` 改为 `[x]`。详见 [学习目录](python-learning/README.md)。
 
-| 状态 | 讲次 | 讲义与配套代码 | 覆盖 `src/jc/` 与工程范围 |
+| 状态 | 编号 | 讲义与配套代码 | 覆盖 `src/jc/` 与工程范围 |
 |---|---|---|---|
 | `[ ]` | 00 | [VS Code 快捷输入、核心快捷键与调试配置](python-learning/lessons/00_vscode_workflow.md) | `python.json` 片段、快捷键与 `F5` 断点调试 |
+| `[ ]` | 00 | [项目结构、RESTful 思维与核心开发习惯](python-learning/lessons/00_engineering_mindset.md) | [docs/architecture.md](docs/architecture.md) 与工程设计原则 |
+| `[ ]` | 00 | [语法糖的克制与语言版本策略](python-learning/lessons/00_syntax_sugar_and_versions.md) | 语法糖红线、`pyproject.toml` `>=3.10` / 3.12 选型 |
 | `[ ]` | 01 | [入口约定、类型契约与不可变数据载体](python-learning/lessons/01_entry_types_dataclass.md) | `src/jc/__main__.py`、`cli.py`、`base.py`（数据载体） |
 | `[ ]` | 02 | [实例状态、接口契约与资源释放](python-learning/lessons/02_class_protocol_finally.md) | `src/jc/core/driver/base.py`、`mock.py` |
 | `[ ]` | 03 | [位运算、字节串与 `ctypes` 内存布局](python-learning/lessons/03_bytes_bits_ctypes.md) | `src/jc/core/driver/base.py`、`zlgcan.py` |
 | `[ ]` | 04 | [命令行解析、包边界与单元测试](python-learning/lessons/04_cli_packaging_testing.md) | `pyproject.toml`、`cli.py`、`tests/test_driver_open.py` |
-| `[ ]` | 05 | [工程结构设计、RESTful 思维与核心开发习惯](python-learning/lessons/05_engineering_mindset.md) | [docs/architecture.md](docs/architecture.md) 与工程设计原则 |
 | `[ ]` | 验收 | 独立读懂并小改 `src/jc/`，在 Windows 空闲台架跑通 `jc open --mode zlg` | 驱动层全量 + 真机闭环 |
 
 ## 建议与待决定
 
-- **当前主线**：按顺序完成 `python-learning/lessons/` 的 00–05 讲（先配好 00 讲编辑器片段与 `F5` 调试，再逐讲阅读 + 跑通代码 + 动手验证），随后在 Windows 空闲台架完成 01-B 真机验收。
+- **当前主线**：按顺序完成 `python-learning/lessons/` 的 `00` 系列通识与 `01–04` 讲（先配好编辑器片段与 `F5` 调试，再逐讲阅读 + 跑通代码 + 动手验证），随后在 Windows 空闲台架完成 01-B 真机验收。
 - **待决定**：实验 01-B 真机实测窗口安排；以及 01-B 完成后何时在 `exp/cpp` 分支开启 C++ 对照实现。完整验收条件见 [当前任务](ROADMAP.md#当前任务)。
 
 ## 按日记录
@@ -35,7 +36,7 @@
 - **Python 入门起步**：建立 `python-learning/` 目录与一行 `hello.py` 热身。[提交 `e56045a`](https://github.com/dontng/jc/commit/e56045a)
 - **Python 6 阶直达路线与能力看板**：反推出 6 个可运行教学脚本（`01` 到 `06`）并在本页建立能力看板。[提交 `b911ec6`](https://github.com/dontng/jc/commit/b911ec6)
 - **结构化工程升级与隔离边界**：用 `pyproject.toml` + `src/jc/core/driver/` + `src/jc/cli.py` 取代平铺的 `python/` 脚本，新增 [docs/architecture.md](docs/architecture.md)，并在 `.gitignore` 锁定 `private_adapters/` 私有业务隔离区。[提交 `28b63f4`](https://github.com/dontng/jc/commit/28b63f4)
-- **学习目录分层与 00–05 讲全套落盘**：将早期 6 个紧凑脚本归档至 `python-learning/compact-v1/`，移除 `hello.py`，在 `python-learning/lessons/` 完整交付 00–05 讲（编辑器工作流 [提交 `45e1ed3`](https://github.com/dontng/jc/commit/45e1ed3)、01–04 讲教材与可执行代码 [提交 `34e87b3`](https://github.com/dontng/jc/commit/34e87b3)、第 05 讲工程结构与设计习惯 [05_engineering_mindset.md](python-learning/lessons/05_engineering_mindset.md)）。
+- **学习目录分层与全套讲义落盘**：归档 `compact-v1/`、移除 `hello.py`，在 `python-learning/lessons/` 交付 `01–04` 讲教材与可执行代码（[提交 `34e87b3`](https://github.com/dontng/jc/commit/34e87b3)），并将全部前置工作流与工程思考统一归入 `00_` 系列（[00_vscode_workflow.md](python-learning/lessons/00_vscode_workflow.md)、[00_engineering_mindset.md](python-learning/lessons/00_engineering_mindset.md)、[00_syntax_sugar_and_versions.md](python-learning/lessons/00_syntax_sugar_and_versions.md)）。
 
 ### 2026-12-23
 
