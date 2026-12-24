@@ -12,7 +12,8 @@
 |---|---|---|---|
 | `[ ]` | 00 | [VS Code 快捷输入、核心快捷键与调试配置](python-learning/lessons/00_vscode_workflow.md) | `python.json` 片段、快捷键与 `F5` 断点调试 |
 | `[ ]` | 00 | [项目结构、RESTful 思维与核心开发习惯](python-learning/lessons/00_engineering_mindset.md) | [docs/architecture.md](docs/architecture.md) 与工程设计原则 |
-| `[ ]` | 00 | [语法糖的克制与语言版本策略](python-learning/lessons/00_syntax_sugar_and_versions.md) | 语法糖红线、`pyproject.toml` `>=3.10` / 3.12 选型 |
+| `[ ]` | 00 | [语法糖的本质与克制](python-learning/lessons/00_syntax_sugar.md) | 语法糖红线与可读性取舍 |
+| `[ ]` | 00 | [语言版本持续更新与 `jc` 的选型策略](python-learning/lessons/00_version_strategy.md) | `pyproject.toml` `>=3.10` / Python 3.12 选型 |
 | `[ ]` | 01 | [入口约定、类型契约与不可变数据载体](python-learning/lessons/01_entry_types_dataclass.md) | `src/jc/__main__.py`、`cli.py`、`base.py`（数据载体） |
 | `[ ]` | 02 | [实例状态、接口契约与资源释放](python-learning/lessons/02_class_protocol_finally.md) | `src/jc/core/driver/base.py`、`mock.py` |
 | `[ ]` | 03 | [位运算、字节串与 `ctypes` 内存布局](python-learning/lessons/03_bytes_bits_ctypes.md) | `src/jc/core/driver/base.py`、`zlgcan.py` |
@@ -36,7 +37,7 @@
 - **Python 入门起步**：建立 `python-learning/` 目录与一行 `hello.py` 热身。[提交 `e56045a`](https://github.com/dontng/jc/commit/e56045a)
 - **Python 6 阶直达路线与能力看板**：反推出 6 个可运行教学脚本（`01` 到 `06`）并在本页建立能力看板。[提交 `b911ec6`](https://github.com/dontng/jc/commit/b911ec6)
 - **结构化工程升级与隔离边界**：用 `pyproject.toml` + `src/jc/core/driver/` + `src/jc/cli.py` 取代平铺的 `python/` 脚本，新增 [docs/architecture.md](docs/architecture.md)，并在 `.gitignore` 锁定 `private_adapters/` 私有业务隔离区。[提交 `28b63f4`](https://github.com/dontng/jc/commit/28b63f4)
-- **学习目录分层与全套讲义落盘**：归档 `compact-v1/`、移除 `hello.py`，在 `python-learning/lessons/` 交付 `01–04` 讲教材与可执行代码（[提交 `34e87b3`](https://github.com/dontng/jc/commit/34e87b3)），并将全部前置工作流与工程思考统一归入 `00_` 系列（[00_vscode_workflow.md](python-learning/lessons/00_vscode_workflow.md)、[00_engineering_mindset.md](python-learning/lessons/00_engineering_mindset.md)、[00_syntax_sugar_and_versions.md](python-learning/lessons/00_syntax_sugar_and_versions.md)）。
+- **学习目录分层与全套讲义落盘**：归档 `compact-v1/`、移除 `hello.py`，在 `python-learning/lessons/` 交付 `01–04` 讲教材与可执行代码（[提交 `34e87b3`](https://github.com/dontng/jc/commit/34e87b3)），并将 4 篇前置通识独立归入 `00_` 系列（[00_vscode_workflow.md](python-learning/lessons/00_vscode_workflow.md)、[00_engineering_mindset.md](python-learning/lessons/00_engineering_mindset.md)、[00_syntax_sugar.md](python-learning/lessons/00_syntax_sugar.md)、[00_version_strategy.md](python-learning/lessons/00_version_strategy.md)）。
 
 ### 2026-12-23
 

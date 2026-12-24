@@ -15,7 +15,8 @@
 |---|---|---|
 | 00 | [VS Code 快捷输入、核心快捷键与调试配置](lessons/00_vscode_workflow.md) | `jmain`/`fdc`/`tryf`/`pv` 代码片段、`Ctrl+.`/`F12`/`F5` 断点调试配置 |
 | 00 | [项目结构、RESTful 思维与核心开发习惯](lessons/00_engineering_mindset.md) | 变化频率隔离、依赖倒置、RESTful 幂等与状态码、失败优先与延迟抽象 |
-| 00 | [语法糖的克制与语言版本策略](lessons/00_syntax_sugar_and_versions.md) | 语法糖的使用红线、Python/Java 发布列车与 LTS/甜点区、`jc` 的 `>=3.10` / 3.12 选型依据 |
+| 00 | [语法糖的本质与克制](lessons/00_syntax_sugar.md) | 语法糖的本质、何时降低出错、何时成为负资产、工程取舍红线 |
+| 00 | [语言版本持续更新与 `jc` 的选型策略](lessons/00_version_strategy.md) | Java/Python 发布列车与 LTS/甜点区、`jc` 的 `>=3.10` / 3.12 选型依据 |
 
 ### `01–04` · Python 核心讲义与配套可执行代码
 
