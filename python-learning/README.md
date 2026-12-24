@@ -7,10 +7,11 @@
 
 ---
 
-## 主线讲义：`lessons/`（共 4 讲）
+## 主线讲义：`lessons/`（00–04 讲）
 
 | 讲次 | 讲义 | 配套可执行代码 | 覆盖核心概念 | 对应工程文件 |
 |---|---|---|---|---|
+| 00 | [VS Code 快捷输入、核心快捷键与调试配置](lessons/00_vscode_workflow.md) | 本地 `python.json` / `launch.json` 配置 | `jmain`/`fdc`/`tryf`/`pv` 片段、`Ctrl+.`/`F12`/`F5` 调试 | 本地编辑器与 `src/jc/` 调试入口 |
 | 01 | [入口约定、类型契约与不可变数据载体](lessons/01_entry_types_dataclass.md) | [01_entry_types_dataclass.py](lessons/01_entry_types_dataclass.py) | `__main__`、`SystemExit`、`X \| None`、无 `new` 实例化、`@dataclass(frozen=True)` | `src/jc/__main__.py`、`cli.py`、`base.py` |
 | 02 | [实例状态、接口契约与资源释放](lessons/02_class_protocol_finally.md) | [02_class_protocol_finally.py](lessons/02_class_protocol_finally.py) | `class` / `__init__` / `self`、`tuple` / `list`、`Protocol`、`try / finally` | `src/jc/core/driver/base.py`、`mock.py` |
 | 03 | [位运算、字节串与 `ctypes` 内存布局](lessons/03_bytes_bits_ctypes.md) | [03_bytes_bits_ctypes.py](lessons/03_bytes_bits_ctypes.py) | `>>` / `&` / `02X`、`bytes` 与 `NUL` 截断、切片脱敏、`ctypes.Structure` 对齐与 `byref` | `src/jc/core/driver/base.py`、`zlgcan.py` |

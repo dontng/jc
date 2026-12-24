@@ -10,6 +10,7 @@
 
 | 状态 | 讲次 | 讲义与配套代码 | 覆盖 `src/jc/` 与工程范围 |
 |---|---|---|---|
+| `[ ]` | 00 | [VS Code 快捷输入、核心快捷键与调试配置](python-learning/lessons/00_vscode_workflow.md) | `python.json` 片段、快捷键与 `F5` 断点调试 |
 | `[ ]` | 01 | [入口约定、类型契约与不可变数据载体](python-learning/lessons/01_entry_types_dataclass.md) | `src/jc/__main__.py`、`cli.py`、`base.py`（数据载体） |
 | `[ ]` | 02 | [实例状态、接口契约与资源释放](python-learning/lessons/02_class_protocol_finally.md) | `src/jc/core/driver/base.py`、`mock.py` |
 | `[ ]` | 03 | [位运算、字节串与 `ctypes` 内存布局](python-learning/lessons/03_bytes_bits_ctypes.md) | `src/jc/core/driver/base.py`、`zlgcan.py` |
@@ -18,7 +19,7 @@
 
 ## 建议与待决定
 
-- **当前主线**：按顺序完成 `python-learning/lessons/` 的 4 讲（每讲阅读 + 跑通代码 + 动手验证），随后在 Windows 空闲台架完成 01-B 真机验收。
+- **当前主线**：按顺序完成 `python-learning/lessons/` 的 00–04 讲（先配好 00 讲编辑器片段与 `F5` 调试，再逐讲阅读 + 跑通代码 + 动手验证），随后在 Windows 空闲台架完成 01-B 真机验收。
 - **待决定**：实验 01-B 真机实测窗口安排；以及 01-B 完成后何时在 `exp/cpp` 分支开启 C++ 对照实现。完整验收条件见 [当前任务](ROADMAP.md#当前任务)。
 
 ## 按日记录
@@ -33,7 +34,7 @@
 - **Python 入门起步**：建立 `python-learning/` 目录与一行 `hello.py` 热身。[提交 `e56045a`](https://github.com/dontng/jc/commit/e56045a)
 - **Python 6 阶直达路线与能力看板**：反推出 6 个可运行教学脚本（`01` 到 `06`）并在本页建立能力看板。[提交 `b911ec6`](https://github.com/dontng/jc/commit/b911ec6)
 - **结构化工程升级与隔离边界**：用 `pyproject.toml` + `src/jc/core/driver/` + `src/jc/cli.py` 取代平铺的 `python/` 脚本，新增 [docs/architecture.md](docs/architecture.md)，并在 `.gitignore` 锁定 `private_adapters/` 私有业务隔离区。[提交 `28b63f4`](https://github.com/dontng/jc/commit/28b63f4)
-- **学习目录分层与 4 讲全套教材落盘**：将早期 6 个紧凑脚本归档至 `python-learning/compact-v1/`，移除 `hello.py`，在 `python-learning/lessons/` 完整交付 4 讲教科书式讲义与独立可执行代码（覆盖 `src/jc/`、`pyproject.toml` 与 `tests/` 全部内容）。全部 4 讲代码、6 个归档脚本及 8 项单测已在 Linux Python 3.12 跑通。
+- **学习目录分层与 00–04 讲落盘**：将早期 6 个紧凑脚本归档至 `python-learning/compact-v1/`，移除 `hello.py`，在 `python-learning/lessons/` 交付 01–04 讲教材与可执行代码（[提交 `34e87b3`](https://github.com/dontng/jc/commit/34e87b3)），并补齐第 00 讲 VS Code 代码片段、快捷键与 `F5` 调试配置（[00_vscode_workflow.md](python-learning/lessons/00_vscode_workflow.md)）。
 
 ### 2026-12-23
 
