@@ -2,11 +2,11 @@
 
 ## 前情提要
 
-截至 2026-12-25，实验 01-A 已记录 Windows 识别 USBCANFD-100U。实验 01-B 已升级为标准可打包工程结构（`pyproject.toml` + `src/jc/core/driver/` + `src/jc/cli.py`），通过 8 项离线测试，并已通过 `.gitignore` 锁定 `private_adapters/` 私有隔离边界；门外已整理完成 4 讲讲义与 `00` 系列通识。**已明确「知全而用简」原则与三阶段总路线**（Python 版 `jc` → 覆盖工作需求 → 重构成 C++ 版 `jc` 衔接 2027 下半年目标）。当前待办：先建立对现有代码的亲手掌控感（讲清/改参/排错三关），并在空闲 Windows 台架取得实验 01-B 真机输出。[架构与隔离边界](docs/architecture.md) · [三阶段路线](ROADMAP.md#三阶段总路线2026-12-起) · [实验过程和证据](experiments/01-device-open.md#形成过程)
+截至 2026-12-25，实验 01-A 已记录 Windows 识别 USBCANFD-100U。实验 01-B 已升级为标准可打包工程结构（`pyproject.toml` + `src/jc/core/driver/` + `src/jc/cli.py`），通过 8 项离线测试，并已通过 `.gitignore` 锁定 `private_adapters/` 私有隔离边界；门外已将讲义从紧凑版 4 讲扩拆为 **01–08 共 8 讲**（补齐 Java ↔ Python 变量、多种函数/方法写法与压制啰嗦感、类与 `@dataclass`、继承/`ABC`/`Protocol`、异常与 `with` 生命周期、多文件与 Maven `pom.xml` vs `pyproject.toml`、位运算与 `ctypes`、CLI 与 `unittest`）+ `00` 系列通识。**已明确「知全而用简」原则与三阶段总路线**（Python 版 `jc` → 覆盖工作需求 → 重构成 C++ 版 `jc` 衔接 2027 下半年目标）。当前待办：先建立对现有代码的亲手掌控感（讲清/改参/排错三关），并在空闲 Windows 台架取得实验 01-B 真机输出。[架构与隔离边界](docs/architecture.md) · [三阶段路线](ROADMAP.md#三阶段总路线2026-12-起) · [实验过程和证据](experiments/01-device-open.md#形成过程)
 
 ## 能力看板（Python → `src/jc/` 直达）
 
-每讲读完讲义、跑通配套代码并完成「动手验证」后，将 `[ ]` 改为 `[x]`。详见 [学习目录](python-learning/README.md)。
+每讲读完讲义、跑通配套代码并完成「三关自检」（讲清 / 改参 / 排错）后，将 `[ ]` 改为 `[x]`。详见 [学习目录](python-learning/README.md)。
 
 | 状态 | 编号 | 讲义与配套代码 | 覆盖 `src/jc/` 与工程范围 |
 |---|---|---|---|
@@ -14,15 +14,19 @@
 | `[ ]` | 00 | [项目结构、RESTful 思维与核心开发习惯](python-learning/lessons/00_engineering_mindset.md) | [docs/architecture.md](docs/architecture.md) 与工程设计原则 |
 | `[ ]` | 00 | [语法糖的本质与克制](python-learning/lessons/00_syntax_sugar.md) | 语法糖红线与可读性取舍 |
 | `[ ]` | 00 | [语言版本持续更新与 `jc` 的选型策略](python-learning/lessons/00_version_strategy.md) | `pyproject.toml` `>=3.10` / Python 3.12 选型 |
-| `[ ]` | 01 | [入口约定、类型契约与不可变数据载体](python-learning/lessons/01_entry_types_dataclass.md) | `src/jc/__main__.py`、`cli.py`、`base.py`（数据载体） |
-| `[ ]` | 02 | [实例状态、接口契约与资源释放](python-learning/lessons/02_class_protocol_finally.md) | `src/jc/core/driver/base.py`、`mock.py` |
-| `[ ]` | 03 | [位运算、字节串与 `ctypes` 内存布局](python-learning/lessons/03_bytes_bits_ctypes.md) | `src/jc/core/driver/base.py`、`zlgcan.py` |
-| `[ ]` | 04 | [命令行解析、包边界与单元测试](python-learning/lessons/04_cli_packaging_testing.md) | `pyproject.toml`、`cli.py`、`tests/test_driver_open.py` |
+| `[ ]` | 01 | [变量模型、动态绑定、`None` 与类型契约](python-learning/lessons/01_variables_and_types.md) | `zlgcan.py`、`base.py`、`mock.py` |
+| `[ ]` | 02 | [函数与方法的多种写法与压制啰嗦感](python-learning/lessons/02_functions_and_methods.md) | `base.py`、`mock.py` |
+| `[ ]` | 03 | [类、对象构造与 `@dataclass`](python-learning/lessons/03_classes_and_dataclasses.md) | `base.py`、`mock.py` |
+| `[ ]` | 04 | [继承、抽象基类与接口实现](python-learning/lessons/04_inheritance_and_interfaces.md) | `base.py`、`mock.py`、`zlgcan.py` |
+| `[ ]` | 05 | [异常处理、资源生命周期与上下文管理](python-learning/lessons/05_errors_and_lifecycle.md) | `base.py`、`cli.py` |
+| `[ ]` | 06 | [多文件模块组织与工程管理](python-learning/lessons/06_modules_and_packages.md) | `pyproject.toml`、`src/jc/`（Maven 对照） |
+| `[ ]` | 07 | [位运算、字节串与 `ctypes` 内存布局](python-learning/lessons/07_bytes_bits_and_ctypes.md) | `base.py`、`zlgcan.py` |
+| `[ ]` | 08 | [程序入口、命令行解析与单元测试](python-learning/lessons/08_cli_and_unittest.md) | `__main__.py`、`cli.py`、`tests/test_driver_open.py` |
 | `[ ]` | 验收 | 独立读懂并小改 `src/jc/`，在 Windows 空闲台架跑通 `jc open --mode zlg` | 驱动层全量 + 真机闭环 |
 
 ## 建议与待决定
 
-- **当前主线**：遵循「知全而用简」原则，推进**阶段 1（Python 版 `jc`）**：先补足对现有 `src/jc/` 每一层的亲手掌控感（朴素写法 ↔ 高级特性对照 + 讲清/改参/排错三关），同时安排 Windows 空闲台架完成 01-B 真机验收。
+- **当前主线**：遵循「知全而用简」原则，推进**阶段 1（Python 版 `jc`）**：先沿 `01–08` 讲补足对现有 `src/jc/` 每一层的亲手掌控感（朴素写法 ↔ 高级特性对照 + 讲清/改参/排错三关），同时安排 Windows 空闲台架完成 01-B 真机验收。
 - **后续阶段**：阶段 2 用 Python 版 `jc` 覆盖真实工作刚需（防呆、诊断、统一序列、流式 CSV → XLSX、可选传感器），阶段 3 再在 `exp/cpp` 分支重构为 C++ 版 `jc`（不再提前并行开 C++ 分支）。详见 [三阶段路线](ROADMAP.md#三阶段总路线2026-12-起)。
 - **待决定**：实验 01-B 真机实测窗口安排。
 
@@ -32,6 +36,7 @@
 
 ### 2026-12-25
 
+- **扩拆 `lessons/` 为 01–08 讲（Java 对照 · 知全而用简）**：将原偏紧凑的 `01–04` 讲扩拆为 8 个独立主题（变量绑定与类型、5 种函数/方法写法与压制啰嗦感、类与 `@dataclass` 对照、继承/`ABC`/`Protocol`、异常与 `with` 生命周期、多文件与 Maven `pom.xml` vs `pyproject.toml`、位运算与 `ctypes`、CLI 与 `unittest`），每讲含 `.md` 讲义、可独立运行 `.py` 代码（已补 Python 3.10 `tomllib` 回退）与三关自检。全部 8 个脚本与 8 项单元测试已在 Linux Python 3.12 通过。同步更新 [python-learning/README.md](python-learning/README.md) 与本页看板。
 - **沉淀脱敏设计目标、现实节奏与落盘推送规则**：新增 [docs/host-design.md](docs/host-design.md)（显式状态机内核、事件队列、WAL 只追加日志、确定性回放、统一 `SequenceRunner`、CANFD 通用避坑清单与工程判尺，不含任何公司私有信息）；在 [ROADMAP.md](ROADMAP.md) 补齐 2026-12 ~ 2027-06 现实节奏与砍功能顺序；在 [AGENTS.md](AGENTS.md) 明确重要结论不留上下文、确认后及时 commit 并 push；在 [README.md](README.md) 补入口链接。
 - **确立「知全而用简」与三阶段总路线**：明确区分「识读力/视野」与「实现复杂度」——讲透语法糖与高级特性（给朴素 ↔ 高级对照），但 `jc` 落地代码保持紧凑、教科书式、干练，并以「讲清 / 改参 / 排错」三关验收；将后续主线收敛为「阶段 1 Python 版 `jc` → 阶段 2 覆盖真实工作需求 → 阶段 3 重构为 C++ 版 `jc`（`exp/cpp`）」。同步更新 [AGENTS.md](AGENTS.md)、[ROADMAP.md](ROADMAP.md) 与本页。
 - **同步远端**：快进拉取 `cc07cf0`（`00_vscode_workflow.md` 改为通用快捷键与 Testing 面板调试）。

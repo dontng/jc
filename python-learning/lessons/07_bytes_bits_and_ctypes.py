@@ -1,11 +1,11 @@
-"""第三讲配套可执行代码：位运算、字节串（bytes）与 ctypes 内存布局。
+"""第七讲配套可执行代码：位运算、字节串（bytes）与 ctypes 内存布局。
 
 对应工程源码：
 - src/jc/core/driver/base.py（format_bcd_version / decode_c_string / mask_serial）
 - src/jc/core/driver/zlgcan.py（ZcanDeviceInfo / ZlgDllBackend）
 
 运行方式：
-    python python-learning/lessons/03_bytes_bits_ctypes.py
+    python python-learning/lessons/07_bytes_bits_and_ctypes.py
 """
 
 from __future__ import annotations
@@ -15,20 +15,17 @@ import struct
 
 
 def format_bcd_version(raw: int) -> str:
-    """将 16 位十六进制版本号（如 0x0121）拆分为可读字符串 V1.21。"""
     major = (raw >> 8) & 0xFF
     minor = raw & 0xFF
     return f"V{major}.{minor:02X}"
 
 
 def decode_c_string(raw: bytes) -> str:
-    """按 C 字符串规则在首个 NUL (0x00) 处截断并解码为 str。"""
     before_nul = raw.split(b"\x00", 1)[0]
     return before_nul.decode("ascii", errors="replace").strip()
 
 
 def mask_serial(serial: str) -> str:
-    """对序列号脱敏：长度 > 4 时仅保留首尾各 2 位。"""
     cleaned = serial.strip()
     if not cleaned:
         return "<empty>"
@@ -57,14 +54,12 @@ class DemoZcanDeviceInfo(ctypes.Structure):
 
 
 def inspect_struct_memory() -> None:
-    """打印结构体总大小、对齐值、每个字段的偏移与大小，以及原始字节视图。"""
     pointer_bits = struct.calcsize("P") * 8
     print(f"Python 指针位数={pointer_bits}, sizeof={ctypes.sizeof(DemoZcanDeviceInfo)}, align={ctypes.alignment(DemoZcanDeviceInfo)}")
     for name, _ in DemoZcanDeviceInfo._fields_:
         desc = getattr(DemoZcanDeviceInfo, name)
         print(f"  {name:<15} offset={desc.offset:<2} size={desc.size}")
 
-    # 模拟 DLL 通过指针原地填充结构体
     info = DemoZcanDeviceInfo(
         hw_Version=0x0100,
         fw_Version=0x0121,
@@ -74,7 +69,7 @@ def inspect_struct_memory() -> None:
     )
     ptr = ctypes.byref(info)
     raw_bytes = bytes(info)
-    print(f"byref={ptr}, 序列化总字节数={len(raw_bytes)}, 前 12 字节={raw_bytes[:12].hex(' ')}")
+    print(f"byref={ptr}, 总字节数={len(raw_bytes)}, 前 12 字节={raw_bytes[:12].hex(' ')}")
     print(
         "解析结果:",
         format_bcd_version(info.hw_Version),

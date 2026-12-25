@@ -1,24 +1,24 @@
-"""第四讲配套可执行代码：argparse 子命令、Path 路径与 unittest 单元测试。
+"""第八讲配套可执行代码：__main__ 入口、argparse 子命令与 unittest。
 
 对应工程源码：
-- pyproject.toml
+- src/jc/__main__.py
 - src/jc/cli.py
 - tests/test_driver_open.py
 
 运行方式：
-    python python-learning/lessons/04_cli_packaging_testing.py
+    python python-learning/lessons/08_cli_and_unittest.py
 """
 
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import sys
 import unittest
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """构建带子命令的参数解析器（与 src/jc/cli.py 同构）。"""
-    parser = argparse.ArgumentParser(prog="jc-demo", description="第四讲：子命令解析演示")
+    parser = argparse.ArgumentParser(prog="jc-demo", description="第八讲：子命令解析演示")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     open_cmd = subparsers.add_parser("open", help="打开并读取设备信息")
@@ -28,8 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def run_cli(argv: list[str]) -> tuple[int, str]:
-    """解析给定参数列表，返回 (退出码, 描述信息)。"""
+def run_cli(argv: list[str] | None = None) -> tuple[int, str]:
     args = build_parser().parse_args(argv)
     if args.command == "open":
         if args.mode == "zlg" and not args.dll.is_file():
@@ -38,9 +37,7 @@ def run_cli(argv: list[str]) -> tuple[int, str]:
     return 2, "未知子命令"
 
 
-class TestLesson04Cli(unittest.TestCase):
-    """使用标准库 unittest 验证成功路径、失败路径与参数校验。"""
-
+class TestLesson08Cli(unittest.TestCase):
     def test_default_mock_args(self) -> None:
         code, msg = run_cli(["open"])
         self.assertEqual(code, 0)
@@ -58,7 +55,6 @@ class TestLesson04Cli(unittest.TestCase):
         self.assertIn("DLL 不存在", msg)
 
     def test_subtest_multiple_cases(self) -> None:
-        # subTest 允许批量断言：即使某一项失败，其余项仍会继续运行并汇总报告
         cases = [
             ("100U", "42", 42),
             ("200U", "41", 41),
@@ -71,11 +67,11 @@ class TestLesson04Cli(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    print("=== 1. 直接调用 run_cli 观察解析结果 ===")
+    print(f"=== 1. 模块入口 (__name__={__name__!r}) 与 CLI 解析 ===")
     print("  ok  ->", run_cli(["open", "--mode", "mock", "--device-type", "42"]))
     print("  err ->", run_cli(["open", "--mode", "zlg", "--dll", "missing.dll"]))
 
-    print("\n=== 2. 运行本文件内嵌 unittest 测试套件 ===", flush=True)
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestLesson04Cli)
-    result = unittest.TextTestRunner(stream=__import__("sys").stdout, verbosity=2).run(suite)
+    print("\n=== 2. 运行内嵌 unittest 套件 ===", flush=True)
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestLesson08Cli)
+    result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
     raise SystemExit(0 if result.wasSuccessful() else 1)
