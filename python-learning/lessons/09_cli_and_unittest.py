@@ -1,12 +1,11 @@
-"""第八讲配套可执行代码：__main__ 入口、argparse 子命令与 unittest。
+"""第 09 章配套程序：pathlib.Path、argparse 子命令与 unittest 单元测试。
 
 对应工程源码：
-- src/jc/__main__.py
 - src/jc/cli.py
 - tests/test_driver_open.py
 
 运行方式：
-    python python-learning/lessons/08_cli_and_unittest.py
+    python python-learning/lessons/09_cli_and_unittest.py
 """
 
 from __future__ import annotations
@@ -18,7 +17,7 @@ import unittest
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="jc-demo", description="第八讲：子命令解析演示")
+    parser = argparse.ArgumentParser(prog="jc-demo", description="第 09 章：命令行解析演示")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     open_cmd = subparsers.add_parser("open", help="打开并读取设备信息")
@@ -37,7 +36,7 @@ def run_cli(argv: list[str] | None = None) -> tuple[int, str]:
     return 2, "未知子命令"
 
 
-class TestLesson08Cli(unittest.TestCase):
+class TestChapter09Cli(unittest.TestCase):
     def test_default_mock_args(self) -> None:
         code, msg = run_cli(["open"])
         self.assertEqual(code, 0)
@@ -54,7 +53,7 @@ class TestLesson08Cli(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("DLL 不存在", msg)
 
-    def test_subtest_multiple_cases(self) -> None:
+    def test_subtest_models(self) -> None:
         cases = [
             ("100U", "42", 42),
             ("200U", "41", 41),
@@ -67,11 +66,13 @@ class TestLesson08Cli(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    print(f"=== 1. 模块入口 (__name__={__name__!r}) 与 CLI 解析 ===")
+    print("=== 1. Path 与 CLI 解析演示 ===")
+    sample_dll = Path("zlgcan_x64") / "zlgcan.dll"
+    print(f"  Path 示例 : {sample_dll} (父目录={sample_dll.parent}, 是否存在={sample_dll.is_file()})")
     print("  ok  ->", run_cli(["open", "--mode", "mock", "--device-type", "42"]))
     print("  err ->", run_cli(["open", "--mode", "zlg", "--dll", "missing.dll"]))
 
     print("\n=== 2. 运行内嵌 unittest 套件 ===", flush=True)
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestLesson08Cli)
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestChapter09Cli)
     result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
     raise SystemExit(0 if result.wasSuccessful() else 1)

@@ -2,7 +2,7 @@
 
 本目录服务于逐行读懂并掌握 [src/jc/](../src/jc/)、[pyproject.toml](../pyproject.toml) 与 [tests/](../tests/)，按用途拆分为两个子目录：
 
-- **`lessons/`（主线推荐）**：`00` 前缀为前置通识（编辑器工作流、工程设计、语法糖与版本选型）；`01–08` 为按主题拆细的教科书式讲义（`.md`）+ 独立完整可执行实验代码（`.py`），突出 Java ↔ Python 对照与「朴素写法 ↔ 简洁写法」。
+- **`lessons/`（主线推荐）**：`00` 前缀为前置通识（编辑器工作流、工程设计、语法糖与版本选型）；`01–09` 参照《C 语言程序设计：现代方法》的教材组织方式编写，不预设其他语言前置知识，每章固定四段结构（**正文朴素写法 → 惯用写法 → 问与答 → 动手练习**），并配套独立完整的可执行 `.py` 实验文件。其中 `01–06` 打牢 Python 读写基本功，`07–09` 平滑衔接 [src/jc/](../src/jc/) 工程代码。
 - **`compact-v1/`（归档保留）**：早期的 6 个紧凑单文件速通脚本，供需要速查时对照。
 
 ---
@@ -18,20 +18,26 @@
 | 00 | [语法糖的本质与克制](lessons/00_syntax_sugar.md) | 语法糖的本质、何时降低出错、何时成为负资产、工程取舍红线 |
 | 00 | [语言版本持续更新与 `jc` 的选型策略](lessons/00_version_strategy.md) | Java/Python 发布列车与 LTS/甜点区、`jc` 的 `>=3.10` / 3.12 选型依据 |
 
-### `01–08` · Python 核心讲义与配套可执行代码（Java 对照 · 知全而用简）
+### `01–06` · Python 语言基础（先写出来，再写简洁）
 
-| 讲次 | 讲义 | 配套可执行代码 | 覆盖核心概念 | 对应工程文件 |
+| 章次 | 讲义 | 配套可执行代码 | 覆盖核心概念 | 对应工程文件 |
 |---|---|---|---|---|
-| 01 | [变量模型、动态绑定、`None` 与类型契约](lessons/01_variables_and_types.md) | [01_variables_and_types.py](lessons/01_variables_and_types.py) | 名称绑定 vs 类型格、可变/不可变、`Final`、`is None`、`f-string` | `zlgcan.py`、`base.py`、`mock.py` |
-| 02 | [函数与方法的多种写法与压制啰嗦感](lessons/02_functions_and_methods.md) | [02_functions_and_methods.py](lessons/02_functions_and_methods.py) | 模块函数、实例方法、`@classmethod`、`@staticmethod`、`lambda`、`*` 仅关键字、`*args`/`**kwargs`、早返回 | `base.py`、`mock.py` |
-| 03 | [类、对象构造与 `@dataclass`](lessons/03_classes_and_dataclasses.md) | [03_classes_and_dataclasses.py](lessons/03_classes_and_dataclasses.py) | 无 `new` 构造、`__init__`/`self`、朴素手写类 ↔ `@dataclass(frozen=True)`、`@property` | `base.py`、`mock.py` |
-| 04 | [继承、抽象基类与接口实现](lessons/04_inheritance_and_interfaces.md) | [04_inheritance_and_interfaces.py](lessons/04_inheritance_and_interfaces.py) | Java `extends`/`implements` ↔ 单继承 `super()`、MRO、`ABC`、`Protocol`、鸭子类型 | `base.py`、`mock.py`、`zlgcan.py` |
-| 05 | [异常处理、资源生命周期与上下文管理](lessons/05_errors_and_lifecycle.md) | [05_errors_and_lifecycle.py](lessons/05_errors_and_lifecycle.py) | 无受检异常、`raise`、`try/except/else/finally`、`with` 与 `@contextmanager` | `base.py`、`cli.py` |
-| 06 | [多文件模块组织与工程管理](lessons/06_modules_and_packages.md) | [06_modules_and_packages.py](lessons/06_modules_and_packages.py) | 同文件类+`main` vs 多文件拆分、Maven `pom.xml` ↔ `pyproject.toml`/`venv`/`pip`/`src/`、`__init__.py` | `pyproject.toml`、`src/jc/` |
-| 07 | [位运算、字节串与 `ctypes` 内存布局](lessons/07_bytes_bits_and_ctypes.md) | [07_bytes_bits_and_ctypes.py](lessons/07_bytes_bits_and_ctypes.py) | `>>`/`&`/`02X`、`bytes` 与 NUL 截断、脱敏、`ctypes.Structure` 对齐与 `byref` | `base.py`、`zlgcan.py` |
-| 08 | [程序入口、命令行解析与单元测试](lessons/08_cli_and_unittest.md) | [08_cli_and_unittest.py](lessons/08_cli_and_unittest.py) | `__main__`、`SystemExit`、`argparse` 子命令、`Path`、`unittest` 与 `subTest` | `__main__.py`、`cli.py`、`tests/test_driver_open.py` |
+| 01 | [Python 程序的基本形式](lessons/01_basic_program.md) | [01_basic_program.py](lessons/01_basic_program.py) | 顺序执行、变量与名字绑定、基本类型、`None`、`print`/`f-string`、缩进与注释 | 全部脚本基础 |
+| 02 | [表达式、选择与循环](lessons/02_expressions_and_flow.md) | [02_expressions_and_flow.py](lessons/02_expressions_and_flow.py) | 算术与比较、`is None`、`if/elif/else`、`for`/`while`、`break`/`continue`、真值与短路 | `cli.py`、`mock.py` |
+| 03 | [容器与字符串（`list`、`tuple`、`dict` 与 `str`）](lessons/03_containers_and_strings.md) | [03_containers_and_strings.py](lessons/03_containers_and_strings.py) | 列表/元组/字典、切片与遍历、可变与共享引用、字符串处理、推导式 | `base.py`、`mock.py` |
+| 04 | [函数——把代码组织成可复用的块](lessons/04_functions.md) | [04_functions.py](lessons/04_functions.py) | `def` 与 `return`、位置/默认/关键字参数、仅关键字 `*`、作用域、早返回、`lambda` | `base.py`、`cli.py` |
+| 05 | [类与对象——把数据与动作打包](lessons/05_classes_and_objects.md) | [05_classes_and_objects.py](lessons/05_classes_and_objects.py) | `class`/`__init__`/`self`、实例状态与方法、不可变数据与 `@dataclass(frozen=True)`、`@property` | `base.py`、`mock.py` |
+| 06 | [错误处理与资源清理](lessons/06_errors_and_cleanup.md) | [06_errors_and_cleanup.py](lessons/06_errors_and_cleanup.py) | 异常抛出与捕获、`try/except/else/finally`、自定义异常、幂等关闭与 `with` 上下文 | `base.py`、`cli.py` |
 
-每完成一讲的阅读、运行与「三关自检」（讲清 / 改参 / 排错）后，在 [PROGRESS.md](../PROGRESS.md#能力看板python--srcjc-直达) 将对应项勾为 `[x]`。
+### `07–09` · 衔接 `src/jc/` 工程代码
+
+| 章次 | 讲义 | 配套可执行代码 | 覆盖核心概念 | 对应工程文件 |
+|---|---|---|---|---|
+| 07 | [模块、包、多文件工程与接口解耦](lessons/07_modules_packages_protocol.md) | [07_modules_packages_protocol.py](lessons/07_modules_packages_protocol.py) | `import`、`__init__.py`、`pyproject.toml` 与 `src/`、继承、`ABC` 与 `Protocol` | `pyproject.toml`、`src/jc/` |
+| 08 | [字节、位运算与调用 C 动态库（`ctypes`）](lessons/08_bytes_bits_and_ctypes.md) | [08_bytes_bits_and_ctypes.py](lessons/08_bytes_bits_and_ctypes.py) | `bytes` 与 NUL 截断、位运算解版本号、脱敏、`ctypes.Structure` 布局与 `byref` | `base.py`、`zlgcan.py` |
+| 09 | [命令行程序与自动化单元测试](lessons/09_cli_and_unittest.md) | [09_cli_and_unittest.py](lessons/09_cli_and_unittest.py) | `__main__`、`argparse` 子命令、退出码、`Path`、`unittest` 与 `subTest` | `__main__.py`、`cli.py`、`tests/test_driver_open.py` |
+
+每完成一章的阅读、运行与「三关自检」（讲清 / 改参 / 排错）后，在 [PROGRESS.md](../PROGRESS.md#能力看板python--srcjc-直达) 将对应项勾为 `[x]`。
 
 ---
 
