@@ -1,6 +1,7 @@
 # 第 06 章：错误处理与资源清理
 
 - **本章目标**：学会从最后一行往上读懂 Traceback；掌握 `try / except / else / finally` 四个子句各自的精确职责；分清何时抛异常、何时返回结果对象；彻底明白为什么 `with` 和 `try / finally` 是防硬件句柄泄漏的底线。
+- **对应工程源码**：[src/jc/core/driver/base.py](../../src/jc/core/driver/base.py)、[src/jc/cli.py](../../src/jc/cli.py)、[src/jc/core/driver/zlgcan.py](../../src/jc/core/driver/zlgcan.py)
 - **配套可执行代码**：[06_errors_and_cleanup.py](06_errors_and_cleanup.py)
 
 ```bash

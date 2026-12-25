@@ -1,6 +1,7 @@
 # 第 02 章：表达式、选择与循环
 
 - **本章目标**：彻底分清算术/比较/逻辑/`is` 运算的语义，学会用 `if / elif / else` 做分支、用 `for` 和 `while` 做循环，理解“真值（Truthiness）”和短路求值，并明白链式比较和早结束为何更好读。
+- **对应工程源码**：[src/jc/cli.py](../../src/jc/cli.py)、[src/jc/core/driver/base.py](../../src/jc/core/driver/base.py)、[src/jc/core/driver/mock.py](../../src/jc/core/driver/mock.py)
 - **配套可执行代码**：[02_expressions_and_flow.py](02_expressions_and_flow.py)
 
 ```bash

@@ -54,7 +54,7 @@ print(args.command, args.mode, args.device_type)   # open mock 42
 - `parser.parse_args(...)` 返回一个 `Namespace` 对象：命令行里的 `--device-type` 会自动把连字符 `-` 转成下划线 `_`，变成属性 `args.device_type`。
 - 校验失败（比如传了 `--mode xyz`）时，`argparse` 会自动把错误原因打印到标准错误流 `stderr`，并以退出码 `2` 终止。
 
-### 退出码与输出流约定
+### 2.1 退出码与输出流约定
 - **`0`**：执行成功；
 - **非 `0`**（如 `1` 业务/运行失败、`2` 参数用法错误）：失败，便于批处理脚本或 CI 自动判断结果。
 - 正常业务输出走 `stdout`（`print(...)`）；报错诊断信息可走 `stderr`（`print(..., file=sys.stderr)`），这样重定向结果到文件时不会被报错文字搅混。

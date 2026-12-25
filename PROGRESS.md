@@ -15,7 +15,8 @@
 | `[ ]` | 00 | [语法糖的本质与克制](python-learning/lessons/00_syntax_sugar.md) | 语法糖红线与可读性取舍 |
 | `[ ]` | 00 | [语言版本持续更新与 `jc` 的选型策略](python-learning/lessons/00_version_strategy.md) | `pyproject.toml` `>=3.10` / Python 3.12 选型 |
 | `[ ]` | 00 | [Python 常用符号完全上手手册（`:`、`.` 与全套标点）](python-learning/lessons/00_python_symbols.md) | `:`、`.`、`()`/`[]`/`{}`、前缀/转义等全套符号速查 |
-| `[ ]` | 01 | [Python 程序的基本形式](python-learning/lessons/01_basic_program.md) | 变量、基本类型、`None`、`f-string`、缩进与注释 |
+| `[ ]` | 00 | [`#!/usr/bin/env python3` 与常见文件头背后的底层规则](python-learning/lessons/00_file_headers_and_conventions.md) | POSIX shebang、Windows `py.exe`、`__future__`、PEP 规范与 `pyproject.toml` 入口 |
+| `[ ]` | 01 | [Python 程序的基本形式](python-learning/lessons/01_basic_program.md) | 变量、基本类型、`type()`/`repr()`、IEEE 754、`f-string` |
 | `[ ]` | 02 | [表达式、选择与循环](python-learning/lessons/02_expressions_and_flow.md) | 表达式、`is None`、`if/elif/else`、`for`/`while` |
 | `[ ]` | 03 | [容器与字符串（`list`、`tuple`、`dict` 与 `str`）](python-learning/lessons/03_containers_and_strings.md) | `list`/`tuple`/`dict`/`str`、可变引用、推导式 |
 | `[ ]` | 04 | [函数——把代码组织成可复用的块](python-learning/lessons/04_functions.md) | `def`/`return`、参数、仅关键字 `*`、作用域、早返回 |
@@ -28,9 +29,9 @@
 
 ## 建议与待决定
 
-- **当前主线**：遵循「知全而用简」原则，推进**阶段 1（Python 版 `jc`）**：先沿 `01–09` 章打牢 Python 读写基本功并建立对 `src/jc/` 每一层的亲手掌控感（正文朴素写法 → 惯用写法 → 问与答 → 动手练习 + 讲清/改参/排错三关），同时安排 Windows 空闲台架完成 01-B 真机验收。
+- **当前主线**：遵循「知全而用简」与「按需查字典、不顺序死背」原则，直接回到**阶段 1（Python 版 `jc` 上位机）**——按 [学习目录的上位机源码阅读路径](python-learning/README.md#理解当前-jc-上位机源码的最小阅读路径) 逐文件过「讲清 / 改参 / 排错」三关，撞到卡点再精准查对应章节；同时安排 Windows 空闲台架完成实验 01-B 真机验收。
 - **后续阶段**：阶段 2 用 Python 版 `jc` 覆盖真实工作刚需（防呆、诊断、统一序列、流式 CSV → XLSX、可选传感器），阶段 3 再在 `exp/cpp` 分支重构为 C++ 版 `jc`（不再提前并行开 C++ 分支）。详见 [三阶段路线](ROADMAP.md#三阶段总路线2026-12-起)。
-- **待决定**：实验 01-B 真机实测窗口安排。
+- **待决定**：实验 01-B 真机实测窗口安排，以及是否立刻进入 `src/jc/` 逐文件三关走读或下一个最小切片。
 
 ## 按日记录
 
@@ -38,6 +39,7 @@
 
 ### 2026-12-25
 
+- **统一 `lessons/` 整体体例、补齐文件头惯例专题与上位机源码阅读路径**：重排 [01_basic_program.md](python-learning/lessons/01_basic_program.md)（消除零散补丁感，压缩至均衡篇幅并恢复「正文 → 惯用写法 → Q&A → 练习」统一四段结构），统一 `00_` 系列标题格式与 `01–09` 三行元信息头及 `X.Y` 小节编号；新增 [00_file_headers_and_conventions.md](python-learning/lessons/00_file_headers_and_conventions.md) 讲清 `#!/usr/bin/env python3`（POSIX `execve` / Windows `py.exe`）、`coding: utf-8`（PEP 263）、`from __future__ import annotations`（PEP 563）、docstring/SPDX 与 `pyproject.toml` `[project.scripts]` 背后的跨语言规范；在 [python-learning/README.md](python-learning/README.md) 顶部增补「按需查字典」原则与 `src/jc/` 逐文件最小阅读路径。
 - **改为“就地解释、零前后跳转”编写方式**：清理 `01–09` 章中所有“见第 XX 章 / 详见某文件 / 提前预告未来章用法”的跳转表述；每章只拆解本章实际出现的符号与概念（如第 01 章只讲 `f-string` 的 `:`，第 02 章讲行尾 `:`，第 03 章讲字典 `:`、切片 `:` 与 `f"{n:04X}"`，第 04 章讲类型标注 `:` 与 `->`，第 08 章讲 `c_char * 20`，第 09 章讲 `|` 联合类型），确保单章顺序阅读即可立刻看懂。`00_python_symbols.md` 仅作为可选桌面字典保留，不再强制跳转。
 - **补齐 Python 常用符号手册与第 01 章符号拆解**：新增独立速查手册 [00_python_symbols.md](python-learning/lessons/00_python_symbols.md)（详拆 `:` 5 种用法与格式说明符、`.` 6 种用法与 `42.hex()` 坑、`()`/`[]`/`{}`、引号/`f`/`b`/`r` 前缀与 `\` 转义、`,`/`=`/`!`/`_`/`*`/`**`/`->`/`@`/`|`/`&` 及综合自测与报错对照）；同时在 [01_basic_program.md](python-learning/lessons/01_basic_program.md) 新增第 6 节就地讲解本章符号，并在 [01_basic_program.py](python-learning/lessons/01_basic_program.py) 补齐可运行符号实测段。
 - **补全 `lessons/01–09` 教材细节、替代对比与底层原理**：逐章消除“只提名字不写用法、只给惯用写法不给原因与取舍”的跳转感。第 01 章补齐 `type()`/`repr()` 实操、五种字符串输出/格式化完整对比，以及 IEEE 754 `binary64` 专题（`0.1`/`0.2`/`0.3`/`0.1+0.2` 精确十六进制与十进制值、1 ULP 差异、`math.isclose` / 定点整数缩放 / `Decimal("...")` / `Fraction` 四种用法，并同步更新 [01_basic_program.py](python-learning/lessons/01_basic_program.py)）；第 02–09 章补齐 `is` vs `==`、真值与短路、别名 vs 浅拷贝、默认可变参数陷阱、`return` vs `print`、`self` 底层去糖、`@dataclass` 手写展开、`try/except/else/finally`、`__enter__`/`__exit__`、`import`/`sys.path`/`pip install -e .`、继承/`ABC`/`Protocol` 三选一对比、位运算表与小端序、`argtypes`/`restype` 漏写后果、`Path`/`argparse`/`unittest` 断言速查与 `pytest` 对比。

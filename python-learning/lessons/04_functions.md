@@ -1,6 +1,7 @@
 # 第 04 章：函数——把代码组织成可复用的块
 
 - **本章目标**：掌握函数定义、参数传递与返回值机制，分清 `return` 和 `print`、局部变量与全局变量，彻底理解“默认可变参数陷阱”、类型标注、`*` 强制关键字参数与 `lambda` 的适用边界。
+- **对应工程源码**：[src/jc/core/driver/base.py](../../src/jc/core/driver/base.py)、[src/jc/cli.py](../../src/jc/cli.py)
 - **配套可执行代码**：[04_functions.py](04_functions.py)
 
 ```bash
@@ -33,7 +34,7 @@ print(result)   # 输出：MO***45
   - 如果函数末尾没有执行任何 `return` 语句（或只写了光秃秃的 `return`），Python 会**自动返回 `None`**。如果误把 `print` 当成 `return`，常见症状就是 `result = f()` 之后发现 `result` 变成了 `None`。
 - **早返回（Early Return）**：上面 `mask_serial` 里先处理“空串”“太短”两种特殊情况并立刻 `return`，主逻辑就不用被套在两层 `if ... else:` 里面，读起来更平直。
 
-### 一次返回多个值（元组打包与拆包）
+### 1.1 一次返回多个值（元组打包与拆包）
 
 ```python
 def lookup_model(index):

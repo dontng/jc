@@ -1,6 +1,7 @@
 # 第 03 章：容器与字符串（`list`、`tuple`、`dict` 与 `str`）
 
 - **本章目标**：掌握列表、元组、字典和字符串的创建、访问、修改与遍历；分清“可变对象”与“共享引用”的常见陷阱；看懂 `len()`、`hex()`、`enumerate()`、`in` 等常用内置工具，并理性取舍列表推导式。
+- **对应工程源码**：[src/jc/core/driver/base.py](../../src/jc/core/driver/base.py)、[src/jc/core/driver/mock.py](../../src/jc/core/driver/mock.py)
 - **配套可执行代码**：[03_containers_and_strings.py](03_containers_and_strings.py)
 
 ```bash
@@ -32,7 +33,7 @@ len(handles)                # 元素个数：3
 
 > 索引越界（例如 `handles[5]`）会立刻报 `IndexError: list index out of range`。
 
-### 遍历列表的两种方式
+### 2.1 遍历列表的两种方式
 
 ```python
 # 方式 1：只需要元素本身（最常见）
@@ -47,7 +48,7 @@ for idx, h in enumerate(handles):
 - `enumerate(handles)` 每次循环会吐出一对 `(序号, 元素)`，例如 `(0, 0x1001)`、`(1, 0x1002)`。比手写 `for i in range(len(handles)): h = handles[i]` 更短，也少了一个可能写错的下标变量。
 - 若希望序号从 `1` 开始显示给用户看，传第二参数：`enumerate(handles, start=1)`。
 
-### 关键陷阱：别名（共享引用）vs 副本（`.copy()`）
+### 2.2 关键陷阱：别名（共享引用）vs 副本（`.copy()`）
 
 在 Python 里，把列表直接赋值给另一个变量名**不会复制内容**：
 

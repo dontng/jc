@@ -1,6 +1,7 @@
 # 第 05 章：类与对象——把数据与动作打包
 
 - **本章目标**：理解什么时候该用 `class`、什么时候普通函数就够；彻底弄懂 `__init__`、`self`、属性访问控制与 `@property`；对比手写类与 `@dataclass(frozen=True)` 的差异和取舍。
+- **对应工程源码**：[src/jc/core/driver/base.py](../../src/jc/core/driver/base.py)、[src/jc/core/driver/mock.py](../../src/jc/core/driver/mock.py)
 - **配套可执行代码**：[05_classes_and_objects.py](05_classes_and_objects.py)
 
 ```bash

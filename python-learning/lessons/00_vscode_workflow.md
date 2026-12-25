@@ -1,4 +1,4 @@
-# 第零讲：VS Code + Python 通用快捷键与调试工作流
+# 第零讲（工具工作流）：VS Code + Python 通用快捷键与调试工作流
 
 本讲用于补齐编写与阅读 [src/jc/](../../src/jc/) 时的编辑器手感：讲清 **为什么 VS Code 与 IntelliJ IDEA 的快捷输入哲学不同**，并整理一套 **零自定义规则、全行业通用、开箱即用** 的 VS Code + Python/Pylance 标准快捷键与调试流程。
 
