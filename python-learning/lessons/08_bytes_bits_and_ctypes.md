@@ -84,7 +84,7 @@ Python 无法直接读取 C 语言的 `.h` 头文件，因此必须用标准库 
 | `ctypes.c_ubyte` | `unsigned char` / `uint8_t` | 1 字节 |
 | `ctypes.c_ushort` | `unsigned short` / `uint16_t` | 2 字节 |
 | `ctypes.c_uint` | `unsigned int` / `uint32_t` | 4 字节 |
-| `ctypes.c_char * 20` | `char[20]` | 20 字节定长字符数组 |
+| `ctypes.c_char * 20` | `char[20]` | 20 字节定长字符数组（这里的 `*` 表示“数组元素个数”，不是数字相乘） |
 | `ctypes.c_void_p` | `void*`（指针 / 句柄） | 64 位下 8 字节，32 位下 4 字节 |
 
 ```python

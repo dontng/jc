@@ -102,7 +102,7 @@ class CanDeviceBackend(Protocol):
 答：如果直接放根目录，在根目录跑测试时 Python 会优先导入当前目录的源码，可能掩盖“忘记把某个文件打包进安装包”或“导入路径配置错误”的真实问题。`src/` 布局能强制验证你真正安装的是那个包，这是 Python 打包规范推荐的做法。
 
 **问：为什么 [07_modules_packages_protocol.py](07_modules_packages_protocol.py) 读取 `pyproject.toml` 时写了 `try: import tomllib except ModuleNotFoundError:`？**  
-答：`tomllib` 是 Python **3.11** 才加入标准库的，而 `jc` 的 `pyproject.toml` 声明兼容 `>=3.10`。保留一个轻量回退，就能确保教学脚本在 Python 3.10 环境上同样不会直接崩掉（详见 [00_version_strategy.md](00_version_strategy.md)）。
+答：`tomllib` 是 Python **3.11** 才加入标准库的，而 `jc` 的 `pyproject.toml` 声明兼容 `>=3.10`。保留一个轻量回退，就能确保教学脚本在 Python 3.10 环境上同样不会直接报错退出。
 
 ---
 

@@ -108,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
     ...
 ```
 
+（类型标注里的竖线 `|` 读作“或者”，`list[str] | None` 表示“既可以传字符串列表，也可以传 `None`”，Python 3.10 起支持。）
+
 好处非常直接：在单元测试里只需写 `code = main(["open", "--mode", "mock"])`，既快又干净，完全不污染全局状态。
 
 ### 4.2 批量校验用 `with self.subTest(...):`

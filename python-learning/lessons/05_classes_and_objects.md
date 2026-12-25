@@ -133,7 +133,7 @@ class DeviceSummary:
 
 **取舍与代价**：
 - 如果一个类**确实需要持续变更内部状态**（例如设备句柄管理器 `MockZlgBackend`，打开后要把 `_active_handle` 从 `0` 改为 `0x1001`），不要加 `frozen=True`——直接写普通 `class` 更自然。
-- 如果类里要放默认值是列表的字段（很少见），不能直接写 `tags: list[str] = []`，而要用 `field(default_factory=list)`（原理同第 04 章的默认可变参数陷阱）。
+- 如果类里要放默认值是列表的字段（很少见），不能直接写 `tags: list[str] = []`，否则所有对象会共用同一个默认列表；要改用 `field(default_factory=list)`，让每个新对象创建时现造一个独立空列表。
 
 ---
 
