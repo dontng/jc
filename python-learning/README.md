@@ -22,9 +22,9 @@
 
 | 章次 | 讲义 | 配套可执行代码 | 覆盖核心概念 | 对应工程文件 |
 |---|---|---|---|---|
-| 01 | [Python 程序的基本形式](lessons/01_basic_program.md) | [01_basic_program.py](lessons/01_basic_program.py) | 顺序执行、变量与名字绑定、基本类型、`None`、`print`/`f-string`、缩进与注释 | 全部脚本基础 |
-| 02 | [表达式、选择与循环](lessons/02_expressions_and_flow.md) | [02_expressions_and_flow.py](lessons/02_expressions_and_flow.py) | 算术与比较、`is None`、`if/elif/else`、`for`/`while`、`break`/`continue`、真值与短路 | `cli.py`、`mock.py` |
-| 03 | [容器与字符串（`list`、`tuple`、`dict` 与 `str`）](lessons/03_containers_and_strings.md) | [03_containers_and_strings.py](lessons/03_containers_and_strings.py) | 列表/元组/字典、切片与遍历、可变与共享引用、字符串处理、推导式 | `base.py`、`mock.py` |
+| 01 | [Python 程序的基本形式](lessons/01_basic_program.md) | [01_basic_program.py](lessons/01_basic_program.py) | 顺序执行、变量、`type()`/`repr()`、五种输出/格式化对比（含 `f-string`）、IEEE 754 `binary64` 与四种精确小数方案 | 全部脚本基础 |
+| 02 | [表达式、选择与循环](lessons/02_expressions_and_flow.md) | [02_expressions_and_flow.py](lessons/02_expressions_and_flow.py) | `/` 与 `//`、`is` vs `==`、真值与短路、`if/elif/else`、`range()`/`for`/`while`、链式比较与早结束 | `cli.py`、`mock.py` |
+| 03 | [容器与字符串（`list`、`tuple`、`dict` 与 `str`）](lessons/03_containers_and_strings.md) | [03_containers_and_strings.py](lessons/03_containers_and_strings.py) | `len`/`in`/`hex`/`enumerate`、列表别名 vs 浅拷贝、元组语义、字典选型、字符串不可变、推导式取舍 | `base.py`、`mock.py` |
 | 04 | [函数——把代码组织成可复用的块](lessons/04_functions.md) | [04_functions.py](lessons/04_functions.py) | `def` 与 `return`、位置/默认/关键字参数、仅关键字 `*`、作用域、早返回、`lambda` | `base.py`、`cli.py` |
 | 05 | [类与对象——把数据与动作打包](lessons/05_classes_and_objects.md) | [05_classes_and_objects.py](lessons/05_classes_and_objects.py) | `class`/`__init__`/`self`、实例状态与方法、不可变数据与 `@dataclass(frozen=True)`、`@property` | `base.py`、`mock.py` |
 | 06 | [错误处理与资源清理](lessons/06_errors_and_cleanup.md) | [06_errors_and_cleanup.py](lessons/06_errors_and_cleanup.py) | 异常抛出与捕获、`try/except/else/finally`、自定义异常、幂等关闭与 `with` 上下文 | `base.py`、`cli.py` |
