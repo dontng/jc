@@ -14,6 +14,7 @@
 | `[ ]` | 00 | [项目结构、RESTful 思维与核心开发习惯](python-learning/lessons/00_engineering_mindset.md) | [docs/architecture.md](docs/architecture.md) 与工程设计原则 |
 | `[ ]` | 00 | [语法糖的本质与克制](python-learning/lessons/00_syntax_sugar.md) | 语法糖红线与可读性取舍 |
 | `[ ]` | 00 | [语言版本持续更新与 `jc` 的选型策略](python-learning/lessons/00_version_strategy.md) | `pyproject.toml` `>=3.10` / Python 3.12 选型 |
+| `[ ]` | 00 | [Python 常用符号完全上手手册（`:`、`.` 与全套标点）](python-learning/lessons/00_python_symbols.md) | `:`、`.`、`()`/`[]`/`{}`、前缀/转义等全套符号速查 |
 | `[ ]` | 01 | [Python 程序的基本形式](python-learning/lessons/01_basic_program.md) | 变量、基本类型、`None`、`f-string`、缩进与注释 |
 | `[ ]` | 02 | [表达式、选择与循环](python-learning/lessons/02_expressions_and_flow.md) | 表达式、`is None`、`if/elif/else`、`for`/`while` |
 | `[ ]` | 03 | [容器与字符串（`list`、`tuple`、`dict` 与 `str`）](python-learning/lessons/03_containers_and_strings.md) | `list`/`tuple`/`dict`/`str`、可变引用、推导式 |
@@ -37,6 +38,7 @@
 
 ### 2026-12-25
 
+- **补齐 Python 常用符号手册与第 01 章符号拆解**：新增独立速查手册 [00_python_symbols.md](python-learning/lessons/00_python_symbols.md)（详拆 `:` 5 种用法与格式说明符、`.` 6 种用法与 `42.hex()` 坑、`()`/`[]`/`{}`、引号/`f`/`b`/`r` 前缀与 `\` 转义、`,`/`=`/`!`/`_`/`*`/`**`/`->`/`@`/`|`/`&` 及综合自测与报错对照）；同时在 [01_basic_program.md](python-learning/lessons/01_basic_program.md) 新增第 6 节就地讲解本章符号，并在 [01_basic_program.py](python-learning/lessons/01_basic_program.py) 补齐可运行符号实测段。
 - **补全 `lessons/01–09` 教材细节、替代对比与底层原理**：逐章消除“只提名字不写用法、只给惯用写法不给原因与取舍”的跳转感。第 01 章补齐 `type()`/`repr()` 实操、五种字符串输出/格式化完整对比，以及 IEEE 754 `binary64` 专题（`0.1`/`0.2`/`0.3`/`0.1+0.2` 精确十六进制与十进制值、1 ULP 差异、`math.isclose` / 定点整数缩放 / `Decimal("...")` / `Fraction` 四种用法，并同步更新 [01_basic_program.py](python-learning/lessons/01_basic_program.py)）；第 02–09 章补齐 `is` vs `==`、真值与短路、别名 vs 浅拷贝、默认可变参数陷阱、`return` vs `print`、`self` 底层去糖、`@dataclass` 手写展开、`try/except/else/finally`、`__enter__`/`__exit__`、`import`/`sys.path`/`pip install -e .`、继承/`ABC`/`Protocol` 三选一对比、位运算表与小端序、`argtypes`/`restype` 漏写后果、`Path`/`argparse`/`unittest` 断言速查与 `pytest` 对比。
 - **按《C 语言程序设计：现代方法》风格重写 `lessons/` 为 01–09 章**：去除强制 Java 对照，不预设其他语言前置知识，先通过 `01–06` 章（基本程序形式、表达式与流程控制、容器与字符串、函数、类与对象、错误处理与清理）打牢独立写代码的基本功，再通过 `07–09` 章（模块/包/`Protocol`、字节/位运算/`ctypes`、CLI 与 `unittest`）衔接 `src/jc/` 工程代码；每章统一四段结构（正文朴素写法 → 惯用写法 → 问与答 → 动手练习）并配独立可运行 `.py` 文件，4 篇 `00_` 前置通识保持不动。全部 9 个脚本与 8 项单元测试已在 Linux Python 3.12 通过，同步更新 [python-learning/README.md](python-learning/README.md) 与本页看板。
 - **扩拆 `lessons/` 为 01–08 讲（Java 对照 · 知全而用简）**：将原偏紧凑的 `01–04` 讲扩拆为 8 个独立主题（变量绑定与类型、5 种函数/方法写法与压制啰嗦感、类与 `@dataclass` 对照、继承/`ABC`/`Protocol`、异常与 `with` 生命周期、多文件与 Maven `pom.xml` vs `pyproject.toml`、位运算与 `ctypes`、CLI 与 `unittest`），每讲含 `.md` 讲义、可独立运行 `.py` 代码（已补 Python 3.10 `tomllib` 回退）与三关自检。全部 8 个脚本与 8 项单元测试已在 Linux Python 3.12 通过。同步更新 [python-learning/README.md](python-learning/README.md) 与本页看板。

@@ -73,3 +73,12 @@ print(f"反例 Decimal(0.1)     : {Decimal(0.1)}")
 # 方式 4：Fraction 有理数
 frac_ok = Fraction(1, 10) + Fraction(2, 10) == Fraction(3, 10)
 print(f"方式 4 Fraction       : 相等={frac_ok}")
+
+# 5. 常用符号实测（:、.、{{}}、_、r""、0x）
+print("\n=== 5. 符号上手实测 ===")
+baud_bps = 1_000_000
+print(f"冒号格式 : |{42:>6}| |{42:<6}| |{42:^6}| |{baud_bps:,}| |{10:08b}|")
+print(f"点号访问 : lower={model_name.lower()!r}, int_bits={(42).bit_length()}, type(0x0121)={type(0x0121)}")
+print(f"花括号转义: {{literal}} -> 实际变量={channels}")
+print("原始字符串 :", repr(r"C:\new\test.dll"), "vs 普通字符串:", repr("a\nb"))
+
