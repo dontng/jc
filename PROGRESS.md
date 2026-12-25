@@ -32,6 +32,7 @@
 
 ### 2026-12-25
 
+- **沉淀脱敏设计目标、现实节奏与落盘推送规则**：新增 [docs/host-design.md](docs/host-design.md)（显式状态机内核、事件队列、WAL 只追加日志、确定性回放、统一 `SequenceRunner`、CANFD 通用避坑清单与工程判尺，不含任何公司私有信息）；在 [ROADMAP.md](ROADMAP.md) 补齐 2026-12 ~ 2027-06 现实节奏与砍功能顺序；在 [AGENTS.md](AGENTS.md) 明确重要结论不留上下文、确认后及时 commit 并 push；在 [README.md](README.md) 补入口链接。
 - **确立「知全而用简」与三阶段总路线**：明确区分「识读力/视野」与「实现复杂度」——讲透语法糖与高级特性（给朴素 ↔ 高级对照），但 `jc` 落地代码保持紧凑、教科书式、干练，并以「讲清 / 改参 / 排错」三关验收；将后续主线收敛为「阶段 1 Python 版 `jc` → 阶段 2 覆盖真实工作需求 → 阶段 3 重构为 C++ 版 `jc`（`exp/cpp`）」。同步更新 [AGENTS.md](AGENTS.md)、[ROADMAP.md](ROADMAP.md) 与本页。
 - **同步远端**：快进拉取 `cc07cf0`（`00_vscode_workflow.md` 改为通用快捷键与 Testing 面板调试）。
 
