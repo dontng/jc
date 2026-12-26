@@ -40,7 +40,13 @@
 
 ### 2026-12-26
 
-- **建立五支柱领域与测开认知体系 `joint-learning/`（与 `python-learning/` 双线并行）**：新增 [joint-learning/README.md](joint-learning/README.md) 及 4 张通用 SVG 图（[五支柱路线图](joint-learning/assets/learning-map.svg)、[能量流与铜损/铁损/风摩损耗及热滞后图](joint-learning/assets/joint-losses-and-anatomy.svg)、[通用台架三条链路图](joint-learning/assets/bench-devices-map.svg)、[交付验真 4 层排错树](joint-learning/assets/delivery-triage-4layers.svg)），并落地各支柱首篇锚点文档：[01 能量流与三大损耗](joint-learning/01-joint-concepts/01-losses-and-core-concepts.md)、[02 台架实物精准对应](joint-learning/02-bench-and-setup/01-bench-devices-map.md)、[03 交付验真总闸门与 8 条假数据识别](joint-learning/03-data-and-delivery/00-delivery-triage-checklist.md)、[04 上位机固化与 AI 数据挖掘](joint-learning/04-host-and-ai/01-host-and-ai-leverage.md)、[05 R1–R7 测开能力迁移线](joint-learning/05-sdet-and-transfer/01-sdet-capability-map.md)。同步脱敏承接原技术归档中的通用假数据验真规律、安全红线与 R1–R7 能力标尺，消除拆仓后的真空地带，并在 [README.md](README.md) 与 [AGENTS.md](AGENTS.md) 补齐入口与公开/私有隔离约定。
+- **建立并重构五支柱领域与测开认知体系 `joint-learning/`（与 `python-learning/` 双线并行）**：新增 [joint-learning/README.md](joint-learning/README.md) 并将 4 张通用 SVG 图统一归口至根目录 [assets/](assets/)（[五支柱路线图](assets/jl-learning-map.svg)、[能量流与三大损耗及热滞后图](assets/jl-losses-and-anatomy.svg)、[通用台架三条链路图](assets/jl-bench-devices-map.svg)、[交付验真 4 层排错树](assets/jl-delivery-triage-4layers.svg)）；按“零基础可读、因果清晰、不注水不压缩”教材标准落地全部 8 篇核心章节：
+  - `01-joint-concepts/`：[01 扭矩、转速、功率与减速机](joint-learning/01-joint-concepts/01-torque-speed-power.md)、[02 能量流与三大损耗（铜损/铁损/风摩）](joint-learning/01-joint-concepts/02-copper-iron-windage-losses.md)、[03 热滞后、电角度、背隙与反电动势](joint-learning/01-joint-concepts/03-thermal-lag-backlash-and-emf.md)；
+  - `02-bench-and-setup/`：[01 台架实物精准对应](joint-learning/02-bench-and-setup/01-bench-devices-map.md)、[02 上游测试前提与关键变量](joint-learning/02-bench-and-setup/02-upstream-conditions-and-variables.md)；
+  - `03-data-and-delivery/`：[00 交付验真总闸门与 8 条假数据识别](joint-learning/03-data-and-delivery/00-delivery-triage-checklist.md)；
+  - `04-host-and-ai/`：[01 上位机固化与 AI 数据挖掘 4 步闭环](joint-learning/04-host-and-ai/01-host-and-ai-leverage.md)；
+  - `05-sdet-and-transfer/`：[01 70/20/≤10 精力配比与 R1–R7 测开迁移路线](joint-learning/05-sdet-and-transfer/01-sdet-capability-map.md)。
+  同步脱敏承接原技术归档中的通用假数据验真规律、安全红线与 R1–R7 能力标尺，消除拆仓后的真空地带，并在 [README.md](README.md) 与 [AGENTS.md](AGENTS.md) 补齐入口与公开/私有隔离约定。
 
 ### 2026-12-25
 
