@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="840" height="470" rx="18" fill="#f8fafc"/>
+  <text x="28" y="38" font-size="21" fill="#0f172a" font-weight="700">通用关节模组  /  能量去向、三大损耗与三级升温速度</text>
+  <text x="28" y="61" font-size="13.5" fill="#64748b">电进来之后不会 100% 变成输出力气——每一环交掉的“过路费”，就是测试里看到的发热、掉效率与温升滞后</text>
+
+  <!-- Main horizontal chain -->
+  <rect x="28" y="92" width="144" height="92" rx="12" fill="#eef6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="100" y="118" font-size="14" fill="#1e40af" text-anchor="middle" font-weight="700">1. 直流母线电</text>
+  <text x="100" y="140" font-size="12" fill="#475569" text-anchor="middle">输入功率 = U × I</text>
+  <text x="100" y="160" font-size="11.5" fill="#64748b" text-anchor="middle">母线电压 × 母线电流</text>
+
+  <path d="M172 138 L196 138" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arr-b)"/>
+
+  <rect x="198" y="92" width="166" height="92" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="281" y="118" font-size="14" fill="#92400e" text-anchor="middle" font-weight="700">2. 驱动板（MOS/MCU）</text>
+  <text x="281" y="140" font-size="12" fill="#475569" text-anchor="middle">把直流切成三相电流</text>
+  <text x="281" y="160" font-size="11.5" fill="#b91c1c" text-anchor="middle">升温极快：秒级炸管区</text>
+
+  <path d="M364 138 L388 138" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arr-b)"/>
+
+  <rect x="390" y="92" width="184" height="92" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="482" y="118" font-size="14" fill="#991b1b" text-anchor="middle" font-weight="700">3. 电机本体（定子+转子）</text>
+  <text x="482" y="140" font-size="12" fill="#475569" text-anchor="middle">电 → 磁场 → 高速小力</text>
+  <text x="482" y="160" font-size="11.5" fill="#b91c1c" text-anchor="middle">铜线烤漆：几十秒~分钟级</text>
+
+  <path d="M574 138 L598 138" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arr-b)"/>
+
+  <rect x="600" y="92" width="212" height="92" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="706" y="118" font-size="14" fill="#065f46" text-anchor="middle" font-weight="700">4. 减速机 + 双编码器 + 法兰</text>
+  <text x="706" y="140" font-size="12" fill="#475569" text-anchor="middle">速度换力气（低速大扭矩）</text>
+  <text x="706" y="160" font-size="11.5" fill="#047857" text-anchor="middle">输出功率 = 扭矩 × 角速度</text>
+
+  <!-- Loss arrows downward -->
+  <path d="M281 184 L281 224" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-r)"/>
+  <path d="M445 184 L445 224" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-r)"/>
+  <path d="M525 184 L525 224" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-r)"/>
+  <path d="M706 184 L706 224" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-r)"/>
+
+  <!-- Losses row -->
+  <rect x="28" y="226" width="272" height="104" rx="10" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="42" y="250" font-size="13.5" fill="#b91c1c" font-weight="700">驱动开关/导通损 + 铜损（I²R）</text>
+  <text x="42" y="272" font-size="12" fill="#334155">• 只要出大力（大电流），不管转不转都有！</text>
+  <text x="42" y="292" font-size="12" fill="#334155">• 力气加倍 → 电流加倍 → 发热变四倍</text>
+  <text x="42" y="312" font-size="12" fill="#64748b">→ 堵转与重载低速时的绝对主角</text>
+
+  <rect x="314" y="226" width="234" height="104" rx="10" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="328" y="250" font-size="13.5" fill="#b45309" font-weight="700">铁损（磁滞 + 涡流）</text>
+  <text x="328" y="272" font-size="12" fill="#334155">• 磁场在硅钢片里反复翻面发热</text>
+  <text x="328" y="292" font-size="12" fill="#334155">• 转速越快，翻面越频，铁损越高</text>
+  <text x="328" y="312" font-size="12" fill="#64748b">→ 恒速空载与高速运行的主要发热源</text>
+
+  <rect x="562" y="226" width="250" height="104" rx="10" fill="#ffffff" stroke="#86efac"/>
+  <text x="576" y="250" font-size="13.5" fill="#047857" font-weight="700">风摩损 + 减速机机械摩擦</text>
+  <text x="576" y="272" font-size="12" fill="#334155">• 轴承、齿轮油封、空气搅动吃掉的力</text>
+  <text x="576" y="292" font-size="12" fill="#334155">• 转速高更明显；低温油脂粘时也变大</text>
+  <text x="576" y="312" font-size="12" fill="#64748b">→ 造成“驱动报的力 ≠ 测功机真力”</text>
+
+  <!-- Thermal lag bar -->
+  <rect x="28" y="352" width="784" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="378" font-size="13.5" fill="#0f172a" font-weight="700">测试里最致命的“升温时间差”（为什么外壳不烫却炸了？）</text>
+  <rect x="44" y="392" width="180" height="36" rx="8" fill="#fee2e2" stroke="#f87171"/>
+  <text x="134" y="415" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="700">MOS 硅片：秒级飙升</text>
+  <text x="242" y="415" font-size="16" fill="#64748b" font-weight="700">≫</text>
+  <rect x="266" y="392" width="215" height="36" rx="8" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="373" y="415" font-size="12" fill="#92400e" text-anchor="middle" font-weight="700">定子铜线绕组：几十秒~分钟级</text>
+  <text x="498" y="415" font-size="16" fill="#64748b" font-weight="700">≫</text>
+  <rect x="522" y="392" width="274" height="36" rx="8" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="659" y="415" font-size="12" fill="#1e40af" text-anchor="middle" font-weight="700">铝壳 / 外贴热电偶：滞后好几分钟才热</text>
+</svg>

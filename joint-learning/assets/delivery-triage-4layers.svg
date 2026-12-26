@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="470" rx="18" fill="#f8fafc"/>
+  <text x="28" y="38" font-size="21" fill="#0f172a" font-weight="700">交付验真总闸门  /  异常 4 层排错顺序</text>
+  <text x="28" y="61" font-size="13.5" fill="#64748b">拿到异常曲线或离谱数值时，严禁直接怪“模组坏了”——必须按 L1 → L4 逐层排除后再交付定责</text>
+
+  <!-- L1 -->
+  <rect x="28" y="82" width="744" height="74" rx="12" fill="#eef6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="42" y="96" width="88" height="46" rx="8" fill="#2563eb"/>
+  <text x="86" y="117" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">L1 先查</text>
+  <text x="86" y="134" font-size="11.5" fill="#dbeafe" text-anchor="middle">采集与硬件</text>
+  <text x="148" y="112" font-size="14" fill="#0f172a" font-weight="700">传感器、线缆、供电与物理连接有没有骗人？</text>
+  <text x="148" y="136" font-size="12.5" fill="#475569">查：热电偶断偶(+FS 满量程)、端子松动、电源限流掉压(CC≠OCP)、串口被占用、CAN 盒驱动/终端电阻</text>
+
+  <path d="M400 156 L400 172" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- L2 -->
+  <rect x="28" y="174" width="744" height="74" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <rect x="42" y="188" width="88" height="46" rx="8" fill="#d97706"/>
+  <text x="86" y="209" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">L2 再查</text>
+  <text x="86" y="226" font-size="11.5" fill="#fef3c7" text-anchor="middle">台架与条件</text>
+  <text x="148" y="204" font-size="14" fill="#0f172a" font-weight="700">测试前提条件有没有变、工装有没有跟着变形？</text>
+  <text x="148" y="228" font-size="12.5" fill="#475569">查：是否带盖/风冷/自然散热、起点温度是否一致、断电间隔、电角度是否变化、工装刚度/对中、是否先录制再加载</text>
+
+  <path d="M400 248 L400 264" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- L3 -->
+  <rect x="28" y="266" width="744" height="74" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="42" y="280" width="88" height="46" rx="8" fill="#7c3aed"/>
+  <text x="86" y="301" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">L3 三查</text>
+  <text x="86" y="318" font-size="11.5" fill="#ede9fe" text-anchor="middle">软件与协议</text>
+  <text x="148" y="296" font-size="14" fill="#0f172a" font-weight="700">上位机解析、量程缩放与数据落盘有没有歪？</text>
+  <text x="148" y="320" font-size="12.5" fill="#475569">查：有符号/无符号补码错解、发送端与固件 min/max 量程不一致、None 跳过致旧值残留、采样间隙 vs 真实丢帧、无名尾列</text>
+
+  <path d="M400 340 L400 356" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- L4 -->
+  <rect x="28" y="358" width="744" height="74" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="42" y="372" width="88" height="46" rx="8" fill="#dc2626"/>
+  <text x="86" y="393" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">L4 最后判</text>
+  <text x="86" y="410" font-size="11.5" fill="#fee2e2" text-anchor="middle">模组与固件</text>
+  <text x="148" y="388" font-size="14" fill="#0f172a" font-weight="700">前 3 层全部排清后，才归因于被测模组本体或驱动固件</text>
+  <text x="148" y="412" font-size="12.5" fill="#475569">判：机械背隙/摩擦异常、热保护模型偏乐观(断电失忆/短脉冲绕过)、MOS/绕组热设计余量不足、看门狗/异步故障帧</text>
+
+  <text x="28" y="454" font-size="12" fill="#64748b">通用排错方法论 · 每条 L1–L3 高频坑都应逐步沉淀为 jc 上位机的自动拦截校验</text>
+</svg>

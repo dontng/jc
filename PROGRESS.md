@@ -30,12 +30,17 @@
 ## 建议与待决定
 
 - **当前主线**：遵循「知全而用简」与「按需查字典、不顺序死背」原则，直接回到**阶段 1（Python 版 `jc` 上位机）**——按 [学习目录的上位机源码阅读路径](python-learning/README.md#理解当前-jc-上位机源码的最小阅读路径) 逐文件过「讲清 / 改参 / 排错」三关，撞到卡点再精准查对应章节；同时安排 Windows 空闲台架完成实验 01-B 真机验收。
+- **并行领域线**：与 `python-learning/` 双线并行推进 [joint-learning/](joint-learning/README.md)（五支柱：研发概念/损耗 → 台架场景 → 数据验真与交付排错 → 上位机与 AI 赋能 → R1–R7 测开能力迁移），不因编码习惯培养节奏慢而停滞对上位机与被测对象的系统认知。
 - **后续阶段**：阶段 2 用 Python 版 `jc` 覆盖真实工作刚需（防呆、诊断、统一序列、流式 CSV → XLSX、可选传感器），阶段 3 再在 `exp/cpp` 分支重构为 C++ 版 `jc`（不再提前并行开 C++ 分支）。详见 [三阶段路线](ROADMAP.md#三阶段总路线2026-12-起)。
 - **待决定**：实验 01-B 真机实测窗口安排，以及是否立刻进入 `src/jc/` 逐文件三关走读或下一个最小切片。
 
 ## 按日记录
 
 历史条目的日期依据仓库记录和提交日期（UTC+8）。现场操作的具体日期如果缺少证据，以记录日期为准。
+
+### 2026-12-26
+
+- **建立五支柱领域与测开认知体系 `joint-learning/`（与 `python-learning/` 双线并行）**：新增 [joint-learning/README.md](joint-learning/README.md) 及 4 张通用 SVG 图（[五支柱路线图](joint-learning/assets/learning-map.svg)、[能量流与铜损/铁损/风摩损耗及热滞后图](joint-learning/assets/joint-losses-and-anatomy.svg)、[通用台架三条链路图](joint-learning/assets/bench-devices-map.svg)、[交付验真 4 层排错树](joint-learning/assets/delivery-triage-4layers.svg)），并落地各支柱首篇锚点文档：[01 能量流与三大损耗](joint-learning/01-joint-concepts/01-losses-and-core-concepts.md)、[02 台架实物精准对应](joint-learning/02-bench-and-setup/01-bench-devices-map.md)、[03 交付验真总闸门与 8 条假数据识别](joint-learning/03-data-and-delivery/00-delivery-triage-checklist.md)、[04 上位机固化与 AI 数据挖掘](joint-learning/04-host-and-ai/01-host-and-ai-leverage.md)、[05 R1–R7 测开能力迁移线](joint-learning/05-sdet-and-transfer/01-sdet-capability-map.md)。同步脱敏承接原技术归档中的通用假数据验真规律、安全红线与 R1–R7 能力标尺，消除拆仓后的真空地带，并在 [README.md](README.md) 与 [AGENTS.md](AGENTS.md) 补齐入口与公开/私有隔离约定。
 
 ### 2026-12-25
 
